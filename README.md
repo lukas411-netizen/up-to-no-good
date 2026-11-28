@@ -13,7 +13,7 @@ tablets. The game itself is the built bundle in `www/` (the house at `www/index.
 - `.github/workflows/app.yml`: on every push here, builds the Android test file, the unsigned store bundle and the Apple
   build, then starts the app on a test Android tablet and a test iPad and plays through it.
 
-Results of the last run: branches `app-shots-android` and `app-shots-ios` (screenshots and the self-test's words).
+Results of the last run: branch `app-shots-android` (screenshots and the self-test's words). The iPad self-play only runs when the commit message holds `[ipad-play]`: the cloud Mac draws in software and did not finish in 45 minutes on 2026-11-28, so it is still UNVERIFIED (results would land on `app-shots-ios`). The two Apple builds run on every push.
 Test file for the family's Android and Fire tablets: the `app-test` release page.
 
 The app id `com.thirteenthhour.game` can still be changed until the first upload to a store (capacitor.config.json,

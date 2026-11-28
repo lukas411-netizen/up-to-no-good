@@ -116,8 +116,11 @@ jobs:
           npx cap copy ios
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build-sim CODE_SIGNING_ALLOWED=NO build | tail -25
           ls -la build-sim/Build/Products/Debug-iphonesimulator/
+      # The cloud's Mac draws the game in software and took over 45 minutes without finishing (2026-11-28), so the iPad
+      # self-play is asked for by name: put [ipad-play] in the commit message. The two Apple builds above always run.
       - name: Start the app on a test iPad and play
         id: play
+        if: contains(github.event.head_commit.message, '[ipad-play]')
         continue-on-error: true
         run: |
           UDID=$(xcrun simctl list devices available -j | node -e 'const d=JSON.parse(require("fs").readFileSync(0)).devices;const rts=Object.keys(d).filter(k=>/iOS/.test(k)).sort();let pick=null;for(const rt of rts)for(const x of d[rt])if(/^iPad \(A16\)$/.test(x.name)||(!pick&&/iPad/.test(x.name)))pick=x.udid;console.log(pick)')
@@ -129,14 +132,14 @@ jobs:
           xcrun simctl install "$UDID" build-sim/Build/Products/Debug-iphonesimulator/App.app
           node tools/ci/drive.cjs ios shots "$UDID"
       - name: Leave the pictures where they can be read
-        if: always()
+        if: always() && contains(github.event.head_commit.message, '[ipad-play]')
         run: |
           mkdir -p shots && cd shots && ls -la
           git init -q -b app-shots-ios && git add -A
           git -c user.name="app build" -c user.email="noreply@github.com" commit -q -m "iPad test run for ${GITHUB_SHA::7}" || true
           git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" app-shots-ios
       - name: Say how it went
-        if: steps.play.outcome != 'success'
+        if: steps.play.outcome == 'failure'
         run: |
           cat shots/ios-selftest.txt || true
           exit 1
