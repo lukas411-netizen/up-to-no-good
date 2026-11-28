@@ -1,0 +1,19 @@
+name: app
+on:
+  push:
+    branches: [app-build]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo hello
+          echo "$ANDROID_HOME"; ls "$ANDROID_HOME" || true
+          ls "$ANDROID_HOME/platforms" "$ANDROID_HOME/build-tools" || true
+          java -version; gradle --version || true
+          ls /dev/kvm && echo KVM || echo NOKVM
+  mac:
+    runs-on: macos-latest
+    steps:
+      - run: |
+          sw_vers; ls /Applications | grep -i xcode; xcodebuild -version; xcrun simctl list devices available | head -40
