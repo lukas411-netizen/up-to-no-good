@@ -129,6 +129,9 @@
   #helpBtn, #bagBtn, #hotrow #bagBtn, #shopBtn, #hotrow #shopBtn.crowd, #hotrow #shopBtn, #quest { display:none !important; }
   #hotrow { padding:6px; border-radius:18px; background:rgba(27,20,36,.5); border:2px solid rgba(27,20,36,.85); box-shadow:0 6px 18px rgba(0,0,0,.3); pointer-events:auto; }
   #hotbar { display:grid; grid-template-columns:repeat(6, 46px); gap:5px; }
+  /* round 7: the row of pockets says what it is (Luke: "i cant find the bag thing"). A small paper tag stitched to its top edge. */
+  #hotrow { position:relative; }
+  #hotrow::before { content:'Bag'; position:absolute; z-index:2; left:14px; top:-15px; height:18px; padding:0 9px 0 8px; border-radius:7px 7px 2px 2px; background:var(--paper); color:var(--ink); border:2px solid rgba(27,20,36,.85); border-bottom:0; font:800 11px/17px 'Nunito',sans-serif; letter-spacing:.6px; text-transform:uppercase; pointer-events:none; }
   #toolbar { display:flex; gap:6px; pointer-events:auto; }
   #bottom #toolbar button { position:relative; width:46px; height:46px; padding:0; border-radius:13px; justify-content:center; gap:0; flex:none; }
   #bottom #toolbar button svg, #bottom #toolbar button .ico { width:28px; height:28px; margin:0; }
@@ -139,6 +142,8 @@
   #bottom #hotrow .hslot.on { background:linear-gradient(180deg,#fff3c9,var(--gold)); translate:0 -6px; box-shadow:0 6px 0 var(--ink), 0 0 0 3px rgba(255,236,170,.75); }
   #bottom .hslot.bump { animation:bump .35s ease-out; }
   @media (min-width:760px) { #hotbar { grid-template-columns:repeat(12, 46px); } }
+  /* round 7, tablets first: on a tablet or a laptop the pockets are bigger, an easier target for a small finger */
+  @media (min-width:900px) and (min-height:640px) { #hotbar { grid-template-columns:repeat(12, 54px); gap:6px; } #bottom #hotrow button { width:54px; height:54px; border-radius:15px; } #bottom #hotrow button svg, #bottom #hotrow button .ico { width:34px; height:34px; } #bottom #toolbar button { width:54px; height:54px; border-radius:15px; } #bottom #toolbar button svg, #bottom #toolbar button .ico { width:34px; height:34px; } #hotrow::before { font-size:12px; height:20px; top:-17px; line-height:19px; } }
   @media (max-width:340px) { #hotbar { grid-template-columns:repeat(6, 40px); } #bottom #hotrow button { width:40px; height:40px; } }
   /* ----- the notebook button, top middle ----- */
   /* a note held up to read (Tuppence's, Grandpa's) */
@@ -237,7 +242,7 @@
   .nbNoMap { margin:30px 0 0 -30px; text-align:center; opacity:.7; } .nbNoMap svg { width:84px; height:84px; opacity:.6; } .nbNoMap p { margin:6px 20px; }
   .nbPage .jn.let li { display:block; } .nbPage .jn.let b { display:block; font:800 11px/18px 'Nunito',sans-serif; letter-spacing:.12em; text-transform:uppercase; color:var(--keira); font-style:normal; }
   .nbKids i.f { width:34px; height:34px; border-radius:50%; border:2px solid var(--ink); background:var(--paper2) center/cover; flex:none; } .nbKids i.f + i.f { margin-left:-18px; }
-  .nbSw { margin-top:8px; } .nbOver { border-color:#8a3a2e; color:#8a3a2e; background:var(--paper2); box-shadow:0 3px 0 #8a3a2e; height:42px; font-size:15px; } .nbBack { height:42px; font-size:15px; background:var(--paper2); }
+  .nbSw { margin-top:8px; } .nbTip { margin:8px 2px 0; font:600 13px/17px 'Nunito',sans-serif; opacity:.6; } .nbOver { border-color:#8a3a2e; color:#8a3a2e; background:var(--paper2); box-shadow:0 3px 0 #8a3a2e; height:42px; font-size:15px; } .nbBack { height:42px; font-size:15px; background:var(--paper2); }
   .nbHs { display:flex; gap:2px; justify-content:center; text-decoration:none; } .nbH { width:13px; height:13px; fill:none; stroke:rgba(27,20,36,.55); stroke-width:2.2; stroke-linejoin:round; } .nbH.on { fill:#c8403a; stroke:var(--ink); }
   .nbPol button .nbHs { margin:3px 0 -3px; }
   .nbFavRow { display:flex; align-items:center; gap:8px; margin-top:8px; padding-top:8px; border-top:2px dashed rgba(27,20,36,.25); font:800 14px 'Nunito',sans-serif; } .nbFavRow .nbH { width:22px; height:22px; }
@@ -435,7 +440,7 @@
   @keyframes heart { from { transform:translate(-50%,0) scale(.6); opacity:1; } to { transform:translate(-50%,-90px) scale(1.2); opacity:0; } }
   @media (prefers-reduced-motion: reduce) { .bubIn, .sheet, #card, .stamp, .shout .ch.on { animation:none !important; } }
 </style>
-  <script type="module" crossorigin src="./assets/index-CdC7p_FG.js"></script>
+  <script type="module" crossorigin src="./assets/index-C3Qvpc8E.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-BXYXs1w3.css">
 </head>
 <body>
