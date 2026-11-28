@@ -1,19 +1,136 @@
+# Builds The Thirteenth Hour as an app in the cloud (ship round 8) and starts it on a test Android tablet and a test iPad.
+# Runs on every push to this branch. What it leaves behind:
+#   - the Android file for test installs (also right for Fire tablets), on the "app-test" release page
+#   - the unsigned store bundle (.aab) and the Apple build, as proof they compile (signing comes in round 9)
+#   - screenshots and the self-test's words on the branches app-shots-android and app-shots-ios
 name: app
 on:
   push:
     branches: [app-build]
+permissions:
+  contents: write
+concurrency:
+  group: app-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
-  probe:
+  android:
     runs-on: ubuntu-latest
+    timeout-minutes: 75
     steps:
-      - run: |
-          echo hello
-          echo "$ANDROID_HOME"; ls "$ANDROID_HOME" || true
-          ls "$ANDROID_HOME/platforms" "$ANDROID_HOME/build-tools" || true
-          java -version; gradle --version || true
-          ls /dev/kvm && echo KVM || echo NOKVM
-  mac:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: npx cap sync android
+      - name: Build the test app and the store bundle
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug bundleRelease
+          mkdir -p ../out
+          cp app/build/outputs/apk/debug/app-debug.apk ../out/thirteenth-hour-test.apk
+          cp app/build/outputs/bundle/release/app-release.aab ../out/thirteenth-hour-unsigned.aab
+          ls -la ../out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: out/
+      - name: Put the test file on the release page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view app-test >/dev/null 2>&1 || gh release create app-test --prerelease --target app-build --title "Test build of the app (not the store version)" --notes "The Thirteenth Hour as an Android app, for trying on the family's own Android and Fire tablets. Made by the build machine from the app-build branch; replaced on every build."
+          gh release upload app-test out/thirteenth-hour-test.apk --clobber
+      - name: A test copy with the self-test inside
+        run: |
+          cp tools/ci/selftest.js www/selftest.js
+          sed -i 's#<head>#<head><script src="selftest.js"></script>#' www/index.html
+          sed -i 's#<head>#<head><script src="../selftest.js"></script>#' www/couch/index.html
+          grep -c selftest.js www/index.html www/couch/index.html
+          npx cap copy android
+          cd android && ./gradlew --no-daemon assembleDebug
+      - name: Let the emulator use the machine's speed-up
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Start the app on a test tablet and play
+        id: play
+        continue-on-error: true
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          profile: pixel_tablet
+          disable-animations: true
+          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -memory 4096
+          script: |
+            adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+            node tools/ci/drive.cjs android shots
+      - name: Leave the pictures where they can be read
+        if: always()
+        run: |
+          mkdir -p shots && cd shots && ls -la
+          git init -q -b app-shots-android && git add -A
+          git -c user.name="app build" -c user.email="noreply@github.com" commit -q -m "Android test run for ${GITHUB_SHA::7}" || true
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" app-shots-android
+      - name: Say how it went
+        if: steps.play.outcome != 'success'
+        run: |
+          cat shots/android-selftest.txt || true
+          exit 1
+  ios:
     runs-on: macos-latest
+    timeout-minutes: 75
     steps:
-      - run: |
-          sw_vers; ls /Applications | grep -i xcode; xcodebuild -version; xcrun simctl list devices available | head -40
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx cap sync ios
+      - name: Which tools
+        run: |
+          sw_vers; xcodebuild -version
+          xcodebuild -list -project ios/App/App.xcodeproj
+      - name: Build for a real iPad and iPhone (unsigned, proves it compiles for the stores' machines)
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build-device CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build | tail -25
+          ls -la build-device/Build/Products/Release-iphoneos/
+      - name: A test copy with the self-test inside
+        run: |
+          cp tools/ci/selftest.js www/selftest.js
+          perl -pi -e 's#<head>#<head><script src="selftest.js"></script>#' www/index.html
+          perl -pi -e 's#<head>#<head><script src="../selftest.js"></script>#' www/couch/index.html
+          grep -c selftest.js www/index.html www/couch/index.html
+          npx cap copy ios
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build-sim CODE_SIGNING_ALLOWED=NO build | tail -25
+          ls -la build-sim/Build/Products/Debug-iphonesimulator/
+      - name: Start the app on a test iPad and play
+        id: play
+        continue-on-error: true
+        run: |
+          UDID=$(xcrun simctl list devices available -j | node -e 'const d=JSON.parse(require("fs").readFileSync(0)).devices;const rts=Object.keys(d).filter(k=>/iOS/.test(k)).sort();let pick=null;for(const rt of rts)for(const x of d[rt])if(/^iPad \(A16\)$/.test(x.name)||(!pick&&/iPad/.test(x.name)))pick=x.udid;console.log(pick)')
+          echo "test iPad: $UDID"
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+          xcrun simctl install "$UDID" build-sim/Build/Products/Debug-iphonesimulator/App.app
+          node tools/ci/drive.cjs ios shots "$UDID"
+      - name: Leave the pictures where they can be read
+        if: always()
+        run: |
+          mkdir -p shots && cd shots && ls -la
+          git init -q -b app-shots-ios && git add -A
+          git -c user.name="app build" -c user.email="noreply@github.com" commit -q -m "iPad test run for ${GITHUB_SHA::7}" || true
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" app-shots-ios
+      - name: Say how it went
+        if: steps.play.outcome != 'success'
+        run: |
+          cat shots/ios-selftest.txt || true
+          exit 1

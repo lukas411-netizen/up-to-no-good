@@ -1,0 +1,20 @@
+{
+  "name": "thirteenth-hour-app",
+  "private": true,
+  "version": "1.0.0",
+  "description": "The Thirteenth Hour as an app for iPad, iPhone, Android and Fire tablets (ship round 8). The game itself is the built bundle in www/.",
+  "scripts": {
+    "sync": "cap sync"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.6.3",
+    "@capacitor/app": "8.1.2",
+    "@capacitor/core": "8.6.3",
+    "@capacitor/ios": "8.6.3",
+    "@capacitor/preferences": "8.0.1",
+    "@capacitor/splash-screen": "8.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.3"
+  }
+}

@@ -1,0 +1,153 @@
+// The self-test that runs INSIDE the real app on the cloud's test tablet and test iPad (ship round 8).
+// It is never part of the app that ships: the build workflow copies it into a test copy of the bundle and adds one
+// <script> line to the two pages. It plays like a player would (through the game's own test hooks), writes one line
+// per check to the console (the native side passes those to the device log, where tools/ci/drive.cjs reads them),
+// and asks the driver for screenshots, the Android back key, a trip to the home screen, and a full restart.
+// Where it is in the test is kept in the app's own storage, because the page's storage is emptied on purpose half way.
+(function () {
+  var cap = window.Capacitor; if (!cap || !cap.Plugins || !cap.Plugins.Preferences) { console.log('SELFTEST FAIL no native side on this page'); return; }
+  var P = cap.Plugins.Preferences, OS = cap.getPlatform ? cap.getPlatform() : '?', COUCH = /\/couch\//.test(location.pathname);
+  var say = function (m) { console.log('SELFTEST ' + m); };
+  var ok = function (c, m) { say((c ? 'PASS ' : 'FAIL ') + m); return c; };
+  var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  var until = function (fn, ms, what) { var t0 = Date.now(); return new Promise(function (res) { (function go() { var v = false; try { v = fn(); } catch (e) { v = false; } if (v) return res(true); if (Date.now() - t0 > ms) { say('FAIL timed out waiting for ' + what); return res(false); } setTimeout(go, 250); })(); }); };
+  var shot = function (name) { say('SHOT ' + name); return sleep(3500); };
+  var step = function () { return P.get({ key: 'selftest.step' }).then(function (r) { return Number(r.value || 0); }); };
+  var setStep = function (n) { return P.set({ key: 'selftest.step', value: String(n) }); };
+  var rawGet = Storage.prototype.getItem, rawSet = Storage.prototype.setItem;      // taken before the game wraps them
+  // the cloud devices have no real graphics chip: start the game on its lightest drawing setting
+  try { rawSet.call(localStorage, 'tth.kmhouse.perf.v1', JSON.stringify({ t: 3, d: Date.now() })); } catch (e) { /* fine */ }
+  window.addEventListener('error', function (e) { say('FAIL page error: ' + (e.message || e)); });
+  window.addEventListener('unhandledrejection', function (e) { say('NOTE unhandled: ' + String(e.reason && e.reason.message || e.reason).slice(0, 160)); });
+  var loaded = function () { var l = document.getElementById('loading'); return !!l && l.classList.contains('hidden') && !!window.__r8; };
+  var css = function (v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); };
+  var probe = function (side) { var d = document.createElement('div'); d.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;padding-' + side + ':var(--safe-' + ({ top: 'top', bottom: 'bot', left: 'l', right: 'r' })[side] + ')'; document.body.appendChild(d); var v = getComputedStyle(d)['padding' + side[0].toUpperCase() + side.slice(1)]; d.remove(); return v; };
+  var facts = function () {
+    var gl = ''; try { var c = document.createElement('canvas'), g = c.getContext('webgl2') || c.getContext('webgl'); var x = g && g.getExtension('WEBGL_debug_renderer_info'); gl = g ? (x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : 'webgl ok') : 'NO WEBGL'; } catch (e) { gl = 'webgl error'; }
+    say('INFO os=' + OS + ' screen=' + innerWidth + 'x' + innerHeight + ' dpr=' + devicePixelRatio + ' gl=' + gl);
+    say('INFO ua=' + navigator.userAgent);
+    say('INFO safe top=' + probe('top') + ' bottom=' + probe('bottom') + ' left=' + probe('left') + ' right=' + probe('right') + ' native-top=' + (css('--safe-area-inset-top') || 'unset') + ' native-bottom=' + (css('--safe-area-inset-bottom') || 'unset'));
+    say('INFO plugins=' + Object.keys(cap.Plugins).join(','));
+    say('INFO fonts=' + ['Fraunces', 'Nunito', 'Caveat'].map(function (f) { return f + ':' + document.fonts.check('16px "' + f + '"'); }).join(' '));
+  };
+  var titleNames = function () { return [].map.call(document.querySelectorAll('#title .pick b'), function (x) { return x.textContent; }).join(','); };
+  var mirrored = function () {
+    return P.keys().then(function (r) {
+      var miss = [], diff = [], jobs = [];
+      for (var i = 0; i < localStorage.length; i++) (function (k) { jobs.push(P.get({ key: k }).then(function (g) { if (g.value == null) miss.push(k); else if (g.value !== rawGet.call(localStorage, k)) diff.push(k); })); })(localStorage.key(i));
+      return Promise.all(jobs).then(function () { return { n: localStorage.length, kept: r.keys.length, miss: miss, diff: diff }; });
+    });
+  };
+  var skipStory = function () { var s = document.querySelector('#kmIntro .skip'); if (s) s.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); return !!s; };
+
+  async function house(n) {
+    say('STEP ' + n + ' house ' + location.pathname + location.search);
+    if (!(await until(loaded, 240000, 'the house to load'))) return;
+    say('INFO keep=' + __r8.keep + ' app=' + __r8.APP + ' loaded after ' + Math.round(performance.now()) + ' ms');
+    if (n === 0) {
+      facts();
+      ok(__r8.APP === true, 'the game knows it is inside the app');
+      ok(__r8.keep === 'fresh', 'first start is a fresh game (' + __r8.keep + ')');
+      await until(function () { return document.querySelector('#title.on'); }, 60000, 'the title'); await sleep(2500);
+      await shot('1-title');
+      ok(!!document.querySelector('#title .begin') && !/Keira|Mila/.test(document.body.innerText), 'the title has Begin and no ready-made pair');
+      document.querySelector('#title [data-p=make]').click();
+      await until(function () { return document.querySelector('#makerP.on'); }, 30000, 'the maker'); await sleep(3000);
+      var m = document.getElementById('makerP').__m;
+      m.set('keira', { name: 'Sam', boy: true, hair: 'fair', skin: 'deep', build: 0 }); await sleep(1500);
+      await shot('2-maker');
+      document.querySelector('#makerP .go').click(); await sleep(800);
+      m.set('mila', { name: 'Ada', boy: false, hair: 'red', skin: 'light', build: 1 }); await sleep(1500);
+      await setStep(1);
+      document.querySelector('#makerP .go').click();      // saves and loads the page again
+      return;
+    }
+    if (n === 1) {
+      ok(__r8.keep === 'whole', 'second start: the page storage is whole (' + __r8.keep + ')');
+      await until(function () { return document.querySelector('#title.on'); }, 60000, 'the title'); await sleep(1500);
+      ok(titleNames() === 'Sam,Ada', 'the title offers the two kids that were made (' + titleNames() + ')');
+      document.querySelector('#title .pick button[data-p=keira]').click();
+      await until(function () { return document.getElementById('kmIntro'); }, 30000, 'the first story'); await sleep(6000);
+      await shot('3-story');
+      ok(skipStory(), 'the first story has its Skip button');
+      await until(function () { return !document.getElementById('kmIntro') && !__h.busy && !document.getElementById('title'); }, 120000, 'the house after the story'); await sleep(4000);
+      await shot('4-house');
+      var x0 = __h.me.root.position.x; __h.setStick(1, 0.2); await sleep(2500); __h.setStick(null); await sleep(800);
+      ok(Math.abs(__h.me.root.position.x - x0) > 0.3, 'the kid walks with the stick');
+      __h.openNotebook('todo'); await sleep(1500); await shot('5-notebook');
+      if (OS === 'android') {
+        say('KEY back'); await until(function () { return document.getElementById('nbP').classList.contains('hidden'); }, 20000, 'the back key to close the notebook');
+        ok(document.getElementById('nbP').classList.contains('hidden'), 'the Android back key closes the notebook');
+      } else { ok(__r8.backOnce() && document.getElementById('nbP').classList.contains('hidden'), 'back closes the notebook (no back key on this device, asked directly)'); }
+      __h.openNotebook('how'); await sleep(1500); await shot('6-settings'); document.getElementById('nbClose').click();
+      await sleep(1500);
+      var s = await mirrored(); say('INFO saved names=' + s.n + ' kept in app storage=' + s.kept);
+      ok(s.n >= 4 && !s.miss.length && !s.diff.length, 'everything saved is in the app\'s own storage, word for word' + (s.miss.length + s.diff.length ? ' missing=' + s.miss.join(' ') + ' different=' + s.diff.join(' ') : ''));
+      ok(/Sam/.test(rawGet.call(localStorage, 'tth.kmhouse.v1') || ''), 'the house save holds the kids');
+      // now what a tablet may do behind the game's back: empty the page's storage. Then a full restart.
+      await setStep(2);
+      Storage.prototype.clear.call(localStorage);
+      ok(localStorage.length === 0, 'the page storage is emptied');
+      say('RESTART');
+      return;
+    }
+    if (n === 2) {
+      ok(/^restored \d+/.test(__r8.keep), 'after the wipe and a restart the save was put back (' + __r8.keep + ')');
+      await until(function () { return document.querySelector('#title.on'); }, 60000, 'the title'); await sleep(2000);
+      ok(titleNames() === 'Sam,Ada', 'the title offers Sam and Ada again (' + titleNames() + ')');
+      await shot('7-restored');
+      document.querySelector('#title .pick button[data-p=keira]').click();
+      await sleep(1500); skipStory();
+      await until(function () { return !document.getElementById('kmIntro') && !__h.busy && !document.getElementById('title'); }, 120000, 'the house'); await sleep(2000);
+      // going to the home screen and back: the game sleeps and wakes
+      say('HOME'); await until(function () { return __r8.asleep; }, 30000, 'the game to fall asleep in the background');
+      var slept = __r8.asleep; await until(function () { return !__r8.asleep; }, 60000, 'the game to wake');
+      ok(slept && !__r8.asleep, 'the game sleeps in the background and wakes when it comes back');
+      await sleep(1500);
+      await setStep(3);
+      try { sessionStorage.setItem('km_went', '1'); } catch (e) { /* */ }
+      location.href = __r8.jumper + '?from=house&hero=keira';
+      return;
+    }
+    if (n === 4) {
+      await sleep(4000);
+      ok(!document.getElementById('title'), 'home from Couch World: no title, the kids climb out of the couch');
+      await shot('11-home');
+      var s2 = await mirrored();
+      ok(!s2.miss.length && !s2.diff.length, 'app storage still matches after Couch World (' + s2.n + ' names)');
+      await setStep(5);
+      say('DONE');
+      return;
+    }
+    say('DONE');
+  }
+
+  async function couch(n) {
+    say('STEP ' + n + ' couch ' + location.pathname + location.search);
+    if (n !== 3) { say('NOTE couch page opened at step ' + n); return; }
+    if (!(await until(function () { return !!window.__r8; }, 120000, 'Couch World to load'))) return;
+    ok(__r8.APP === true, 'Couch World is inside the same app');
+    var menuUp = function () { var m = document.getElementById('menu'); return !!m && !m.classList.contains('hidden'); };
+    await sleep(9000); await shot('8-couch-story');
+    if (!menuUp()) {
+      if (OS === 'android') { say('KEY back'); } else { __r8.backOnce(); }
+      await until(menuUp, 40000, 'the Couch World start screen after skipping the story');
+    }
+    ok(/\/couch\//.test(location.pathname) && menuUp(), 'back skips the Couch World story and stays in Couch World');
+    await sleep(2500); await shot('9-couch-start');
+    document.getElementById('play').click(); await sleep(5000);
+    await shot('10-couch-run');
+    say('HOME'); await sleep(1500);
+    var paused = function () { return !document.getElementById('paused').classList.contains('hidden'); };
+    await until(paused, 60000, 'the run to pause in the background');
+    ok(paused(), 'going to the home screen pauses the run');
+    await sleep(3000);
+    document.getElementById('quit').click(); await sleep(2500);
+    await setStep(4);
+    if (OS === 'android') { say('KEY back'); await sleep(15000); say('FAIL the back key on the start screen did not go home'); }
+    else { __r8.backOnce(); }
+  }
+
+  var go = function () { step().then(function (n) { return COUCH ? couch(n) : house(n); }).catch(function (e) { say('FAIL self-test crashed: ' + (e && e.message || e)); say('DONE'); }); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
