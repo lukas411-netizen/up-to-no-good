@@ -161,11 +161,15 @@
     await sleep(2500); await shot('9-couch-start');
     document.getElementById('play').click(); await sleep(5000);
     await shot('10-couch-run');
+    var wentAway = document.hidden; document.addEventListener('visibilitychange', function () { if (document.hidden) wentAway = true; });
     say('HOME'); await sleep(1500);
     var paused = function () { return !document.getElementById('paused').classList.contains('hidden'); };
     await until(paused, 120000, 'the run to pause in the background');
     ok(paused(), 'going to the home screen pauses the run');
-    await sleep(3000);
+    // the run pauses the moment the app leaves the screen, and the page goes on working behind the home screen: wait until
+    // the app is back in front before pressing anything, or the next key goes to the home screen instead
+    try { await until(function () { if (document.hidden) wentAway = true; return wentAway && !document.hidden; }, 120000, 'the app to come back to the front'); } catch (e) { say('INFO the app coming back was not seen: ' + e); }
+    await sleep(5000);
     document.getElementById('quit').click(); await sleep(2500);
     await setStep(4);
     if (OS === 'android') { say('KEY back'); await sleep(45000); say('FAIL the back key on the start screen did not go home'); }
