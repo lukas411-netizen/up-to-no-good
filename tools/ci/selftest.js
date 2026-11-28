@@ -31,16 +31,22 @@
     say('INFO fonts=' + ['Fraunces', 'Nunito', 'Caveat'].map(function (f) { return f + ':' + document.fonts.check('16px "' + f + '"'); }).join(' '));
   };
   var titleNames = function () { return [].map.call(document.querySelectorAll('#title .pick b'), function (x) { return x.textContent; }).join(','); };
-  var mirrored = function () {
-    return P.keys().then(function (r) {
-      var miss = [], diff = [], jobs = [];
-      for (var i = 0; i < localStorage.length; i++) (function (k) { jobs.push(P.get({ key: k }).then(function (g) { if (g.value == null) miss.push(k); else if (g.value !== rawGet.call(localStorage, k)) diff.push(k); })); })(localStorage.key(i));
-      return Promise.all(jobs).then(function () { return { n: localStorage.length, kept: r.keys.length, miss: miss, diff: diff }; });
-    });
+  // Is everything the page has saved also in the app's own storage, word for word? The copy follows a quarter of a
+  // second behind each save, and the slow test devices save their own "that was slow" notes every second or so, so
+  // each name is looked at on its own: the app's copy is read, then the page's value at that same moment, and a name
+  // that differs is looked at again (up to twelve times) before it is called different.
+  var sameOnce = function (k) { return P.get({ key: k }).then(function (g) { var here = rawGet.call(localStorage, k); return g.value == null ? 'miss' : g.value === here ? '' : 'diff'; }); };
+  var mirrored = async function (tries) {
+    var r = await P.keys(), names = [], miss = [], diff = [];
+    for (var i = 0; i < localStorage.length; i++) names.push(localStorage.key(i));
+    for (var n = 0; n < names.length; n++) {
+      var bad = '';
+      for (var t = 0; t < (tries || 1); t++) { bad = await sameOnce(names[n]); if (!bad) break; await sleep(450 + 130 * t); }
+      if (bad === 'miss') miss.push(names[n]); else if (bad) diff.push(names[n]);
+    }
+    return { n: names.length, kept: r.keys.length, miss: miss, diff: diff };
   };
-  // the copy follows a quarter of a second behind each save, and the slow test devices save their own "that was slow"
-  // notes all the time: look again a few times before calling it different
-  var settled = async function () { var s; for (var i = 0; i < 8; i++) { s = await mirrored(); if (!s.miss.length && !s.diff.length) break; await sleep(1200); } return s; };
+  var settled = function () { return mirrored(12); };
   var skipStory = function () { var s = document.querySelector('#kmIntro .skip'); if (s) s.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); return !!s; };
 
   async function house(n) {
@@ -132,7 +138,7 @@
       ok(!document.getElementById('title'), 'home from Couch World: no title, the kids climb out of the couch');
       await shot('11-home');
       var s2 = await settled();
-      ok(!s2.miss.length && !s2.diff.length, 'app storage still matches after Couch World (' + s2.n + ' names)');
+      ok(!s2.miss.length && !s2.diff.length, 'app storage still matches after Couch World (' + s2.n + ' names)' + (s2.miss.length + s2.diff.length ? ' missing=' + s2.miss.join(' ') + ' different=' + s2.diff.join(' ') : ''));
       await setStep(5);
       say('DONE');
       return;
