@@ -6,9 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#15111c">
 <title>The Thirteenth Hour</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
   /* One kit for the whole house: paper, a dark ink outline and a hard little shadow, so everything feels like a thing you can press. */
   :root { --ink:#1b1424; --paper:#f4ecdc; --paper2:#e7dabd; --gold:#d6b26a; --plum:#3a2340; --teal:#2f6b63; --keira:#7a2e3a; --mila:#eaa63c;
@@ -28,7 +25,7 @@
   #wallet { left:12px; }
   #wallet.pop { animation:pop .5s; }
   @keyframes pop { 40% { transform:scale(1.18); } }
-  .cn { display:inline-block; width:18px; height:18px; border-radius:50%; background:radial-gradient(circle at 35% 35%,#f3b27a,#c8733a 55%,#8a4a22); box-shadow:inset 0 0 0 2px rgba(90,40,10,.35); vertical-align:-3px; margin-right:5px; flex:none; }
+  .cn { display:inline-block; width:18px; height:18px; border-radius:50%; background:radial-gradient(circle at 35% 35%,#fbe9ae,#d6b26a 55%,#9a7a34); box-shadow:inset 0 0 0 2px rgba(110,80,20,.4); vertical-align:-3px; margin-right:5px; flex:none; }
   #wallet .cn { width:20px; height:20px; margin:0; }
   #who { right:12px; height:44px; padding:0 9px 0 0; border-radius:22px; gap:8px; font-family:'Fraunces',serif; font-size:16px; }
   #who::before { content:''; width:44px; height:44px; margin:-2.5px 0 -2.5px -2.5px; border-radius:50%; border:var(--edge); background:var(--face-k) center/cover; box-shadow:inset 0 0 0 2px var(--keira); flex:none; }
@@ -54,7 +51,7 @@
   #quest.shut { width:auto; background-image:none; } #quest.shut .top { border-bottom:0; } #quest.shut .top .fold { transform:rotate(180deg); }
   #quest.shut ul, #quest.shut .moreBtn { display:none; }
   #quest ul { list-style:none; margin:0; padding:1px 10px 4px; }
-  #quest li { display:flex; gap:8px; align-items:flex-start; min-height:26px; padding-top:2px; font:700 19px/26px 'Caveat','Bradley Hand',cursive; }
+  #quest li { display:flex; gap:8px; align-items:flex-start; min-height:26px; padding-top:2px; font:700 19px/26px 'Caveat',cursive; }
   #quest li i { flex:none; width:15px; height:15px; margin-top:5px; border:2px solid var(--ink); border-radius:3px; background:rgba(255,255,255,.55); position:relative; }
   #quest li.done { opacity:.6; text-decoration:line-through; text-decoration-thickness:2px; }
   #quest li.done i::after { content:''; position:absolute; left:2px; top:-6px; width:7px; height:13px; border:solid var(--keira); border-width:0 3px 3px 0; transform:rotate(40deg); }
@@ -68,7 +65,7 @@
   .jtabs button { flex:1; height:36px; white-space:nowrap; border:var(--edge); border-bottom:0; border-radius:10px 10px 0 0; background:var(--paper2); font:800 13px 'Nunito',sans-serif; color:var(--ink); opacity:.75; display:flex; align-items:center; justify-content:center; gap:6px; }
   .jtabs button.on { background:#fffbe8; opacity:1; height:40px; margin-top:-4px; }
   .jtabs button span { min-width:20px; height:20px; padding:0 5px; border-radius:10px; background:var(--keira); color:var(--paper); font-size:11.5px; display:grid; place-items:center; }
-  .jpage { border:var(--edge); border-radius:0 0 12px 12px; background:#fffbe8; background-image:linear-gradient(90deg, transparent 33px, rgba(200,70,70,.35) 33px 35px, transparent 35px), repeating-linear-gradient(transparent 0 27px, rgba(60,90,160,.2) 27px 28px); padding:10px 12px 14px 44px; max-height:min(52vh, 430px); overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; font:600 20px/28px 'Caveat','Bradley Hand',cursive; color:#2a2238; }
+  .jpage { border:var(--edge); border-radius:0 0 12px 12px; background:#fffbe8; background-image:linear-gradient(90deg, transparent 33px, rgba(200,70,70,.35) 33px 35px, transparent 35px), repeating-linear-gradient(transparent 0 27px, rgba(60,90,160,.2) 27px 28px); padding:10px 12px 14px 44px; max-height:min(52vh, 430px); overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; font:600 20px/28px 'Caveat',cursive; color:#2a2238; }
   .jpage ul, .jpage ol { list-style:none; margin:0; padding:0; }
   .jpage li { position:relative; display:flex; gap:10px; align-items:flex-start; padding:0 0 12px; }
   .jpage li > div { flex:1; min-width:0; } .jpage b { display:block; font-weight:700; font-size:22px; line-height:28px; } .jpage li span { display:block; opacity:.82; }
@@ -186,7 +183,7 @@
   .nbTabs button:nth-child(2) { background:#f6d9c0; } .nbTabs button:nth-child(3) { background:#f3e3a2; } .nbTabs button:nth-child(4) { background:#d5e3ea; } .nbTabs button:nth-child(5) { background:#e3d3b0; } .nbTabs button:nth-child(6) { background:#d9d9de; }
   .nbTabs button.on { background:#fffbe8; }
   .nbTabs button span { position:absolute; right:-5px; top:-7px; min-width:19px; height:19px; padding:0 4px; border-radius:10px; background:var(--keira); color:var(--paper); border:2px solid var(--ink); font:800 11px 'Nunito',sans-serif; display:grid; place-items:center; }
-  .nbPage { position:relative; border:var(--edge); border-radius:6px 6px 12px 12px; background:#fffbe8; background-image:linear-gradient(90deg, transparent 33px, rgba(200,70,70,.35) 33px 35px, transparent 35px), repeating-linear-gradient(transparent 0 27px, rgba(60,90,160,.2) 27px 28px); background-attachment:local; padding:6px 12px 16px 44px; height:min(58vh, 480px); overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; font:600 20px/28px 'Caveat','Bradley Hand',cursive; color:#2a2238; touch-action:pan-y; }
+  .nbPage { position:relative; border:var(--edge); border-radius:6px 6px 12px 12px; background:#fffbe8; background-image:linear-gradient(90deg, transparent 33px, rgba(200,70,70,.35) 33px 35px, transparent 35px), repeating-linear-gradient(transparent 0 27px, rgba(60,90,160,.2) 27px 28px); background-attachment:local; padding:6px 12px 16px 44px; height:min(58vh, 480px); overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; font:600 20px/28px 'Caveat',cursive; color:#2a2238; touch-action:pan-y; }
   .nbPage ul, .nbPage ol { list-style:none; margin:0; padding:0; }
   .nbPage li { position:relative; display:flex; gap:10px; align-items:flex-start; padding:0 0 12px; }
   .nbPage li > div { flex:1; min-width:0; } .nbPage b { font-weight:700; } .nbPage .jq b, .nbPage .jc b { display:block; font-size:22px; line-height:28px; } .nbPage li span { display:block; opacity:.82; }
@@ -199,6 +196,7 @@
   .nbQ > i { flex:none; width:38px; height:38px; border-radius:50%; background:#d5e3ea; border:2px solid var(--ink); display:grid; place-items:center; font-style:normal; font-size:21px; line-height:1; }
   .nbQ > b { flex:1; min-width:0; font-size:23px; line-height:24px; }
   .nbQ > u { flex:none; text-decoration:none; padding:0 9px; border:2.5px solid #b2402e; border-radius:6px; color:#b2402e; font:700 25px/30px 'Caveat',cursive; rotate:-7deg; background:rgba(178,64,46,.07); }
+  .nbQ > u { flex:0 1 auto; max-width:56%; text-align:center; line-height:23px; padding:3px 9px; }
   .nbQ.done > b { opacity:.6; } .nbQ.done > i { background:#f3d98a; }
   .nbQ em.mila { position:absolute; right:6px; bottom:-11px; margin:0; font-size:16px; line-height:19px; background:#fbe6b8; z-index:1; }
   .nbQ.unk { min-height:38px; background:transparent; border-style:dashed; border-color:rgba(27,20,36,.3); box-shadow:none; justify-content:center; } .nbQ.unk > i { width:28px; height:28px; background:transparent; border-color:rgba(27,20,36,.3); color:rgba(27,20,36,.4); font:700 20px 'Caveat',cursive; }
@@ -213,6 +211,7 @@
   .nbPol { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px 10px; margin:6px 0 4px -34px; }
   .nbPol button { padding:5px 5px 2px; background:#fff; border:2px solid rgba(27,20,36,.75); border-radius:3px; box-shadow:2px 3px 0 rgba(27,20,36,.22); display:block; }
   .nbPol button i { display:grid; place-items:center; width:100%; aspect-ratio:1; background:var(--paper2) center/cover; font:800 30px 'Fraunces',serif; font-style:normal; color:rgba(27,20,36,.4); border:1.5px solid rgba(27,20,36,.3); }
+  .nbPol button i svg.ink { width:62%; height:62%; } .pf svg.ink { width:70%; height:70%; }
   .nbPol button b { display:block; font:700 19px/24px 'Caveat',cursive; color:#2a2238; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .nbPol button.on { outline:3px solid var(--mila); outline-offset:1px; rotate:0deg !important; scale:1.05; } .nbPol button.unk i { border-style:dashed; }
   .nbWho { margin:12px 0 0 -30px; padding:8px 12px 10px; background:#fff; border:2px solid rgba(27,20,36,.6); border-radius:4px; box-shadow:2px 3px 0 rgba(27,20,36,.18); } .nbWho b { display:block; font-size:24px; } .nbWho span { display:block; opacity:.85; }
@@ -224,11 +223,16 @@
   .nbGoal > div { flex:1; min-width:0; } .nbGoal b { display:block; font-size:23px; line-height:24px; } .nbGoal span { opacity:.75; }
   .nbGoal .bar { height:14px; margin:4px 0 0; border:2px solid var(--ink); border-radius:8px; background:#fff; overflow:hidden; } .nbGoal .bar u { display:block; height:100%; background:repeating-linear-gradient(-55deg, var(--gold) 0 7px, #f2d98a 7px 12px); border-right:2px solid var(--ink); }
   .nbBtn { display:flex; align-items:center; gap:10px; width:calc(100% + 30px); height:46px; margin:14px 0 2px -30px; padding:0 14px; border-radius:12px; border:var(--edge); background:var(--paper); box-shadow:0 3px 0 var(--ink); font:800 16px 'Nunito',sans-serif; color:var(--ink); } .nbBtn svg { width:26px; height:26px; flex:none; } .nbBtn span { flex:1; text-align:left; }
+  .nbBtn .nbN { flex:none; font:700 19px 'Caveat',cursive; font-style:normal; opacity:.7; } .nbBkBack { margin-top:4px; }
+  .nbBk { list-style:none; margin:4px 0 0 -30px; padding:0; display:grid; gap:10px; } .nbBk li { display:block; padding:7px 12px 8px; background:#fff; border:var(--edge); border-radius:10px; box-shadow:2px 3px 0 rgba(27,20,36,.18); }
+  .nbBk li b { display:block; font:800 16px/1.2 'Fraunces',serif; color:var(--keira); } .nbBk li span { display:block; opacity:1; font-size:20px; line-height:24px; margin-top:2px; } .nbBk li small { display:block; margin-top:3px; font:700 11px 'Nunito',sans-serif; letter-spacing:.08em; text-transform:uppercase; opacity:.5; }
   .nbBtn:active { transform:translateY(2px); box-shadow:0 1px 0 var(--ink); }
   .nbBtn .sw { flex:none; width:46px; height:26px; border-radius:13px; border:2px solid var(--ink); background:var(--paper2); position:relative; } .nbBtn .sw::after { content:''; position:absolute; left:2px; top:2px; width:18px; height:18px; border-radius:50%; background:var(--ink); transition:left .15s; } .nbBtn .sw.on { background:#9ed0a6; } .nbBtn .sw.on::after { left:22px; }
   .nbLed li { align-items:baseline; gap:8px; padding:0 0 0; min-height:28px; } .nbLed b { flex:none; min-width:62px; color:var(--teal); font-size:22px; } .nbLed span { flex:1; opacity:1 !important; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .nbLed em { flex:none; font:700 11px 'Nunito',sans-serif; font-style:normal; opacity:.5; }
   .nbMap { display:block; width:calc(100% + 26px); margin:4px 0 0 -30px; border:var(--edge); border-radius:4px; rotate:-1deg; box-shadow:3px 4px 0 rgba(27,20,36,.2); }
   .nbPage { overflow-anchor:none; }
+  /* 6c (S10): a scrolling page with ruled lines that scroll with it (background-attachment:local) made Chromium paint a black block over the room above the notebook. Its own surface stops that. */
+  .nbPage, .jpage { opacity:.999; }
   .nbCorner { display:block; width:calc(100% + 26px); margin:2px 0 10px -30px; rotate:.8deg; filter:drop-shadow(3px 4px 0 rgba(27,20,36,.2)); }
   .nbNoMap { margin:30px 0 0 -30px; text-align:center; opacity:.7; } .nbNoMap svg { width:84px; height:84px; opacity:.6; } .nbNoMap p { margin:6px 20px; }
   .nbPage .jn.let li { display:block; } .nbPage .jn.let b { display:block; font:800 11px/18px 'Nunito',sans-serif; letter-spacing:.12em; text-transform:uppercase; color:var(--keira); font-style:normal; }
@@ -246,8 +250,8 @@
   /* ----- records ----- */
   #recList { display:grid; grid-template-columns:repeat(2, 1fr); gap:10px; }
   #recList .rec { position:relative; display:flex; align-items:center; gap:10px; min-height:66px; padding:6px 10px 6px 6px; border-radius:12px; border:var(--edge); background:var(--paper2); box-shadow:0 3px 0 var(--ink); color:var(--ink); text-align:left; font:800 14.5px/1.15 'Fraunces',serif; }
-  #recList .rec svg { flex:none; width:50px; height:50px; } #recList .rec span { flex:1; min-width:0; } #recList .rec i { position:absolute; right:7px; top:4px; font-style:normal; font-size:13px; opacity:.6; }
-  #recList .rec.on { background:linear-gradient(180deg,#fff3c9,var(--gold)); } #recList .rec.on svg { animation:spin 3s linear infinite; transform-origin:62.5% 50%; }
+  #recList .rec > svg { flex:none; width:50px; height:50px; } #recList .rec span { flex:1; min-width:0; } #recList .rec i { position:absolute; right:6px; top:5px; opacity:.75; } #recList .rec i svg { width:17px; height:17px; display:block; }
+  #recList .rec.on { background:linear-gradient(180deg,#fff3c9,var(--gold)); } #recList .rec.on > svg { animation:spin 3s linear infinite; transform-origin:62.5% 50%; }
   #recList .rec:active { transform:translateY(2px); box-shadow:0 1px 0 var(--ink); }
   @keyframes spin { to { transform:rotate(360deg); } }
   /* ----- a letter ----- */
@@ -273,7 +277,7 @@
   .tapRing::before { content:""; position:absolute; left:-26px; top:-26px; width:52px; height:52px; border-radius:50%; border:3px solid rgba(255,244,214,.95); box-shadow:0 0 14px 3px rgba(230,190,110,.7); animation:tapRing .45s ease-out forwards; }
   @keyframes tapRing { from { transform:scale(.25); opacity:1; } to { transform:scale(1.15); opacity:0; } }
   /* narration sits above the bar on a phone */
-  @media (max-width:700px) { .narr { margin-top:-64px; } }
+  .narr { transition:opacity .2s; } .narr.under { opacity:0; }
   #story { position:fixed; inset:0; z-index:22; background:transparent; }
   .bub { position:absolute; left:0; top:0; max-width:min(266px, calc(100vw - 16px)); min-width:96px; transition:opacity .22s; will-change:transform; }
   .bubIn { position:relative; padding:17px 16px 13px; border-radius:18px; background:var(--paper); color:var(--ink); border:var(--edge); box-shadow:var(--drop); font-size:17px; font-weight:700; line-height:1.32; animation:bubPop .34s cubic-bezier(.3,1.5,.5,1); }
@@ -380,6 +384,7 @@
   #cardText { font-size:16px; line-height:1.4; font-weight:600; } #cardText b { color:#5b2a6b; } #cardText .rem { display:block; margin-top:6px; opacity:.72; font-size:15px; }
   #cardOpts { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; } #cardOpts:empty { display:none; }
   #cardOpts button { height:42px; }
+  #cardOpts button.door { display:inline-flex; align-items:center; gap:7px; } #cardOpts button.door svg { width:20px; height:20px; flex:none; margin-left:-3px; }
   #cardX { position:absolute; right:9px; top:9px; width:32px; height:32px; border-radius:50%; background:var(--paper); border:2px solid var(--ink); color:var(--ink); font-weight:800; font-size:14px; }
 
   /* ----- everything else ----- */
@@ -423,11 +428,15 @@
   @keyframes nearPulse { 0%,100% { transform:scale(.8); opacity:.55; } 50% { transform:scale(1.25); opacity:1; } }
   #stick.run { border-color:rgba(214,178,106,.95); box-shadow:0 0 22px rgba(214,178,106,.45); }
   #knob { position:absolute; left:34px; top:34px; width:52px; height:52px; border-radius:50%; background:rgba(244,236,220,.85); box-shadow:0 4px 14px rgba(0,0,0,.35); }
-  .heart { position:fixed; z-index:8; pointer-events:none; color:#ff6b8a; font-size:24px; animation:heart 1.4s ease-out forwards; text-shadow:0 2px 6px rgba(0,0,0,.3); }
+  .heart { position:fixed; z-index:8; pointer-events:none; width:26px; height:26px; animation:heart 1.4s ease-out forwards; filter:drop-shadow(0 2px 3px rgba(0,0,0,.3)); } .heart svg { width:100%; height:100%; display:block; }
+  svg.ink { width:1.25em; height:1.25em; vertical-align:-.28em; flex:none; } .nbQ > i svg.ink { width:25px; height:25px; } .nbCl li > i svg.ink { width:23px; height:23px; } #counter .good .pic svg.ink { width:44px; height:44px; } .rec i svg.ink { width:22px; height:22px; display:block; }
+  .dhs { display:inline-flex; gap:5px; vertical-align:middle; } .dh { width:26px; height:26px; fill:#e4d9bf; stroke:rgba(27,20,36,.55); stroke-width:2.2; stroke-linejoin:round; } .dh.on { fill:#c8403a; stroke:var(--ink); }
+  svg.xm { width:16px; height:16px; display:block; margin:auto; }
   @keyframes heart { from { transform:translate(-50%,0) scale(.6); opacity:1; } to { transform:translate(-50%,-90px) scale(1.2); opacity:0; } }
   @media (prefers-reduced-motion: reduce) { .bubIn, .sheet, #card, .stamp, .shout .ch.on { animation:none !important; } }
 </style>
-  <script type="module" crossorigin src="./assets/index-CObmMFDN.js"></script>
+  <script type="module" crossorigin src="./assets/index-BnSSuul8.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BXYXs1w3.css">
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -441,22 +450,22 @@
 <div id="near" class="hidden"><i></i></div>
 <button id="helpBtn" aria-label="Controls">?</button>
 <button id="nbBtn" aria-label="Notebook"><svg viewBox="0 0 24 24" fill="none" stroke="#1b1424" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="3" width="14" height="18" rx="2" fill="#7a2e3a"/><rect x="9.5" y="6.5" width="7" height="4.5" rx=".8" fill="#f4ecdc" stroke-width="1.5"/><path d="M11 8.8h4" stroke-width="1.2"/><path d="M3.500 7h4M3.500 12h4M3.500 17h4" stroke-width="2.200"/><path d="M9.500 15h7M9.500 18h5" stroke="#eaa63c" stroke-width="1.500"/></svg><b class="hidden">0</b></button>
-<div id="helpP" class="sheet hidden"><header><i class="glyph">?</i><div><h2>How to get around</h2><p class="sub keysOnly">Keyboard and mouse</p><p class="sub touchOnly">Touch</p></div><button class="x" id="helpClose" aria-label="Close">✕</button></header>
+<div id="helpP" class="sheet hidden"><header><i class="glyph">?</i><div><h2>How to get around</h2><p class="sub keysOnly">Keyboard and mouse</p><p class="sub touchOnly">Touch</p></div><button class="x" id="helpClose" aria-label="Close"></button></header>
 <div class="help keysOnly"><span class="k"><i class="cap">W</i><i class="cap">A</i><i class="cap">S</i><i class="cap">D</i></span><span>Move. Arrow keys work too.</span><span class="k"><i class="cap">Shift</i></span><span>Hold to stroll</span><span class="k"><i class="cap g">E</i></span><span>Use what is in front of you. Space works too.</span><span class="k"><i class="cap">Click</i></span><span>A thing, to use it. Hold the button down on a shoe, the ball or the dog bed to pick it up.</span><span class="k"><i class="cap">Click floor</i></span><span>Walk there</span><span class="k"><i class="cap">Q</i></span><span>{B:Swap sisters/Swap brothers/Swap kids}</span><span class="k"><i class="cap">B</i></span><span>Look in the bag. 1 to 6 hold something from the bar. J opens the notebook.</span><span class="k"><i class="cap">Wheel</i></span><span>Zoom</span></div>
 <div class="help touchOnly"><span class="k"><i class="cap">Drag</i></span><span>Anywhere, to move. Push gently to stroll.</span><span class="k"><i class="cap">Tap</i></span><span>A thing, to use it. Doors open, the piano plays.</span><span class="k"><i class="cap g">Hold</i></span><span>On a thing, to pick it up and carry it. Then tap the floor to put it down.</span><span class="k"><i class="cap">Bag</i></span><span>Tap a pocket to hold what is in it. Tap it again to use it.</span><span class="k"><i class="cap">Tap floor</i></span><span>Walk there</span><span class="k"><i class="cap">Pinch</i></span><span>Zoom in and out</span><span class="k"><i class="cap">Two fingers</i></span><span>Two fingers, to slide the view</span></div></div>
 <div id="stick" class="hidden"><div id="knob"></div></div>
 <div id="bottom"><button id="jumpBtn" class="hidden">Jump in</button><button id="actBtn" class="hidden"></button><div id="toolbar" class="hidden"></div><div id="hotrow"><div id="hotbar"></div><button id="bagBtn" aria-label="Bag"><svg viewBox="0 0 24 24" fill="none" stroke="#1b1424" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z" fill="#b48ad6"/><path d="M9 4.5a3 3 0 0 1 6 0"/><rect x="9" y="12" width="6" height="4" rx="1" fill="#f4ecdc"/></svg><span class="lbl">Bag</span><span class="key keysOnly">B</span></button><button id="shopBtn" aria-label="Fix up the house"><svg viewBox="0 0 24 24" fill="none" stroke="#1b1424" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" fill="#d6b26a"/><rect x="10" y="14" width="4" height="6" fill="#7a2e3a"/></svg><span class="lbl">Fix up the house</span></button></div></div>
-<div id="journalP" class="sheet hidden"><header><i class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="#f4ecdc" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z" fill="#f4ecdc" stroke="#1b1424"/><path d="M6 3v18M9.5 8h5M9.5 12h5" stroke="#1b1424"/></svg></i><div><h2>Keira's notebook</h2><p class="sub">With notes in the margin by Mila, who was not asked.</p></div><button class="x" id="journalClose" aria-label="Close">✕</button></header><div class="jtabs"></div><div class="jpage"></div></div>
-<div id="bagP" class="sheet hidden"><div id="bagWho"><button data-w="keira">Keira</button><button data-w="mila">Mila</button></div><header><i class="face"></i><div><h2 id="bagTitle">Keira's bag</h2><p class="sub" id="bagSub">Things you've picked up around the house.</p></div><button class="x" id="bagClose" aria-label="Close">✕</button></header><div id="bagGrid"></div><div id="bagInfo"></div></div>
-<div id="wardP" class="sheet hidden"><header><i class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="#1b1424" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7a2 2 0 1 0-2-2" /><path d="M12 7v2l8 6a1 1 0 0 1-.6 1.8H4.600a1 1 0 0 1-.6-1.8L12 9" fill="#f4ecdc"/></svg></i><div><h2 id="wardTitle">Clothes</h2><p class="sub">Earned around the house and inside the couch.</p></div><button class="x" id="wardClose" aria-label="Close">✕</button></header><div id="wardList"></div></div>
-<div id="shop" class="sheet hidden"><header><i class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="#1b1424" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" fill="#f4ecdc"/><rect x="10" y="14" width="4" height="6" fill="#7a2e3a"/></svg></i><div><h2>Fix up the house</h2><p class="sub">Chores, the garden and the couch all pay.</p></div><button class="x" id="shopClose" aria-label="Close">✕</button></header><div id="shopList"></div></div>
-<div id="fridgeP" class="sheet hidden"><header><i class="glyph" style="background-color:#a9d3cf"><svg viewBox="0 0 24 24" fill="none" stroke="#1b1424" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="3" width="12" height="18" rx="2" fill="#f4ecdc"/><path d="M6 10h12M9 6v2M9 13v3"/></svg></i><div><h2>The fridge</h2><p class="sub" id="fridgeNote"></p></div><button class="x" id="fridgeClose" aria-label="Close">✕</button></header><div id="fridgeList"></div><div id="fridgeCold"></div></div>
-<div id="nbP" class="sheet hidden"><div class="nbTabs"></div><button class="x" id="nbClose" aria-label="Close">✕</button><div class="nbPage"></div></div>
-<div id="recP" class="sheet hidden"><header><i class="glyph" style="background-color:#1b1424"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#1b1424" stroke="#f4ecdc" stroke-width="1.500"/><circle cx="12" cy="12" r="3.500" fill="#d6503a"/><circle cx="12" cy="12" r=".9" fill="#f4ecdc"/></svg></i><div><h2>Records</h2><p class="sub">It plays until tomorrow.</p></div><button class="x" id="recClose" aria-label="Close">✕</button></header><div id="recList"></div></div>
+<div id="journalP" class="sheet hidden"><header><i class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="#f4ecdc" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z" fill="#f4ecdc" stroke="#1b1424"/><path d="M6 3v18M9.5 8h5M9.5 12h5" stroke="#1b1424"/></svg></i><div><h2>Keira's notebook</h2><p class="sub">With notes in the margin by Mila, who was not asked.</p></div><button class="x" id="journalClose" aria-label="Close"></button></header><div class="jtabs"></div><div class="jpage"></div></div>
+<div id="bagP" class="sheet hidden"><div id="bagWho"><button data-w="keira">Keira</button><button data-w="mila">Mila</button></div><header><i class="face"></i><div><h2 id="bagTitle">Keira's bag</h2><p class="sub" id="bagSub">Things you've picked up around the house.</p></div><button class="x" id="bagClose" aria-label="Close"></button></header><div id="bagGrid"></div><div id="bagInfo"></div></div>
+<div id="wardP" class="sheet hidden"><header><i class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="#1b1424" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7a2 2 0 1 0-2-2" /><path d="M12 7v2l8 6a1 1 0 0 1-.6 1.8H4.600a1 1 0 0 1-.6-1.8L12 9" fill="#f4ecdc"/></svg></i><div><h2 id="wardTitle">Clothes</h2><p class="sub">Earned around the house and inside the couch.</p></div><button class="x" id="wardClose" aria-label="Close"></button></header><div id="wardList"></div></div>
+<div id="shop" class="sheet hidden"><header><i class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="#1b1424" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" fill="#f4ecdc"/><rect x="10" y="14" width="4" height="6" fill="#7a2e3a"/></svg></i><div><h2>Fix up the house</h2><p class="sub">Chores, the garden and the couch all pay.</p></div><button class="x" id="shopClose" aria-label="Close"></button></header><div id="shopList"></div></div>
+<div id="fridgeP" class="sheet hidden"><header><i class="glyph" style="background-color:#a9d3cf"><svg viewBox="0 0 24 24" fill="none" stroke="#1b1424" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="3" width="12" height="18" rx="2" fill="#f4ecdc"/><path d="M6 10h12M9 6v2M9 13v3"/></svg></i><div><h2>The fridge</h2><p class="sub" id="fridgeNote"></p></div><button class="x" id="fridgeClose" aria-label="Close"></button></header><div id="fridgeList"></div><div id="fridgeCold"></div></div>
+<div id="nbP" class="sheet hidden"><div class="nbTabs"></div><button class="x" id="nbClose" aria-label="Close"></button><div class="nbPage"></div></div>
+<div id="recP" class="sheet hidden"><header><i class="glyph" style="background-color:#1b1424"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#1b1424" stroke="#f4ecdc" stroke-width="1.500"/><circle cx="12" cy="12" r="3.500" fill="#d6503a"/><circle cx="12" cy="12" r=".9" fill="#f4ecdc"/></svg></i><div><h2>Records</h2><p class="sub">It plays until tomorrow.</p></div><button class="x" id="recClose" aria-label="Close"></button></header><div id="recList"></div></div>
 <div id="letterP" class="hidden"><div class="let"><i class="stamp"></i><div class="from">From <b id="letFrom"></b></div><p id="letText"></p><div id="letGift" class="hidden"></div></div></div>
 <div id="story" class="hidden"></div>
 <div id="mapP" class="hidden"><canvas id="mapCanvas"></canvas><button id="mapClose">Close the map</button></div>
-<div id="card" class="hidden"><i class="ptr"></i><button id="cardX" aria-label="Close">✕</button><div id="cardName"></div><div id="cardText"></div><div id="cardOpts"></div></div>
+<div id="card" class="hidden"><i class="ptr"></i><button id="cardX" aria-label="Close"></button><div id="cardName"></div><div id="cardText"></div><div id="cardOpts"></div></div>
 <div id="flash"></div>
 <div id="fade"></div>
 <div id="loading">Opening the front door…</div>
