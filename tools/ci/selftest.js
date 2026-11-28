@@ -84,7 +84,20 @@
         say('KEY back'); await until(function () { return document.getElementById('nbP').classList.contains('hidden'); }, 60000, 'the back key to close the notebook');
         ok(document.getElementById('nbP').classList.contains('hidden'), 'the Android back key closes the notebook');
       } else { ok(__r8.backOnce() && document.getElementById('nbP').classList.contains('hidden'), 'back closes the notebook (no back key on this device, asked directly)'); }
-      __h.openNotebook('how'); await sleep(1500); await shot('6-settings'); document.getElementById('nbClose').click();
+      __h.openNotebook('how'); await sleep(1500); await shot('6-settings');
+      // ship round 9: the grown-ups' page, and the native side's one plugin of our own
+      var gb = document.querySelector('#nbP [data-act=grown]'); if (gb) gb.click(); await sleep(1500); await shot('6b-grownups');
+      var gp = document.getElementById('grownP');
+      ok(!!gp && /collects nothing/i.test(gp.innerText) && /version \d/.test(gp.innerText), 'Settings opens the grown-ups page (privacy and version)');
+      ok(!gp || !gp.querySelector('.rate'), 'no rating button before the story is finished');
+      if (OS === 'android') {
+        say('KEY back'); await until(function () { return !document.getElementById('grownP'); }, 60000, 'the back key to close the grown-ups page');
+        ok(!document.getElementById('grownP') && !document.getElementById('nbP').classList.contains('hidden'), 'the Android back key closes the grown-ups page and leaves the notebook open');
+      } else { __r8.backOnce(); ok(!document.getElementById('grownP'), 'back closes the grown-ups page (asked directly)'); }
+      ok(!!cap.Plugins.Store && __r9.canRate(), 'the store plugin is in the app');
+      var ag = await __r9.ageCheck(); say('INFO age check=' + ag);
+      ok(/^(none|asked|shared|declined|off)$/.test(ag), 'the age check ran and told the page one word and no age (' + ag + ')');
+      document.getElementById('nbClose').click();
       await sleep(1500);
       var s = await settled(); say('INFO saved names=' + s.n + ' kept in app storage=' + s.kept);
       ok(s.n >= 4 && !s.miss.length && !s.diff.length, 'everything saved is in the app\'s own storage, word for word' + (s.miss.length + s.diff.length ? ' missing=' + s.miss.join(' ') + ' different=' + s.diff.join(' ') : ''));

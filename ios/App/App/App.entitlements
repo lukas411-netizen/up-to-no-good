@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Ship round 9: lets the app ask the App Store for a player's age range where the law makes apps ask
+	     (StorePlugin.swift). The matching switch on the app's id is "Declared Age Range" in the developer account. -->
+	<key>com.apple.developer.declared-age-range</key>
+	<true/>
+</dict>
+</plist>

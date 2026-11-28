@@ -8,7 +8,8 @@ android {
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         // versionCode must go up by one for every file sent to a store; versionName is what players see
-        versionCode 1
+        // (ship round 9) the build machine counts for us: TTH_BUILD is the number of the cloud build
+        versionCode((System.getenv('TTH_BUILD') ?: '1') as Integer)
         versionName "1.0.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
@@ -20,6 +21,9 @@ android {
     // TEST BUILDS are signed with the key in this folder (test.keystore) so that a newer test build installs over an
     // older one on the family's tablets and keeps the save. It is NOT the store key: that one is made in round 9 and
     // never goes into the repository.
+    // THE STORE KEY (ship round 9) is never in this repository. The build machine is handed it as secrets and puts
+    // the file's place and passwords in TTH_KEYSTORE, TTH_KEYSTORE_PASSWORD, TTH_KEY_ALIAS, TTH_KEY_PASSWORD. Without
+    // them the store bundle is built unsigned, as before.
     signingConfigs {
         debug {
             storeFile file('../test.keystore')
@@ -27,12 +31,21 @@ android {
             keyAlias 'test'
             keyPassword 'thirteen'
         }
+        if (System.getenv('TTH_KEYSTORE')) {
+            store {
+                storeFile file(System.getenv('TTH_KEYSTORE'))
+                storePassword System.getenv('TTH_KEYSTORE_PASSWORD')
+                keyAlias(System.getenv('TTH_KEY_ALIAS') ?: 'upload')
+                keyPassword(System.getenv('TTH_KEY_PASSWORD') ?: System.getenv('TTH_KEYSTORE_PASSWORD'))
+            }
+        }
     }
     buildTypes {
         debug {
             signingConfig signingConfigs.debug
         }
         release {
+            if (System.getenv('TTH_KEYSTORE')) signingConfig signingConfigs.store
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
@@ -55,6 +68,10 @@ dependencies {
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
     implementation project(':capacitor-cordova-android-plugins')
+    // ship round 9 (StorePlugin): the store's age range where the law makes apps ask, and the store's rating card.
+    // Both are Google Play's own small libraries; on a Fire tablet they find no Play Store and do nothing.
+    implementation 'com.google.android.play:age-signals:0.0.6'
+    implementation 'com.google.android.play:review:2.0.2'
 }
 
 apply from: 'capacitor.build.gradle'

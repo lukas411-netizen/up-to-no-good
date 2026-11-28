@@ -35,6 +35,12 @@
         </provider>
     </application>
 
+    <!-- Ship round 9: on a Fire tablet the Amazon Appstore is asked for the player's age range where the law says
+         apps must ask (StorePlugin). Android 11 and later only let an app see a provider it names here. -->
+    <queries>
+        <provider android:authorities="amzn_appstore" />
+    </queries>
+
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />

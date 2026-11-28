@@ -1,8 +1,17 @@
 # Builds The Thirteenth Hour as an app in the cloud (ship round 8) and starts it on a test Android tablet and a test iPad.
 # Runs on every push to this branch. What it leaves behind:
 #   - the Android file for test installs (also right for Fire tablets), on the "app-test" release page
-#   - the unsigned store bundle (.aab) and the Apple build, as proof they compile (signing comes in round 9)
+#   - the unsigned store bundle (.aab) and the Apple build, as proof they compile
 #   - screenshots and the self-test's words on the branches app-shots-android and app-shots-ios
+#
+# STORE BUILDS (ship round 9). Nothing is ever sent to a store by a plain push. A commit whose message holds [store]
+# also makes the SIGNED builds, and only when the keys are in the repository's secrets (Settings, Secrets and
+# variables, Actions). The keys are never in any file here.
+#   Android (Google Play and Amazon):  ANDROID_KEYSTORE_B64 (the upload key file, base64), ANDROID_KEYSTORE_PASSWORD
+#       -> signed thirteenth-hour-store.aab (Google Play) and thirteenth-hour-store.apk (Amazon), kept 7 days with the run
+#   Apple:  ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (an App Store Connect API key), APPLE_TEAM_ID
+#       -> a signed archive; it is sent to TestFlight only when the message also holds [testflight]
+# The Apple steps have never run (no account yet, 2026-11-28): expect to fix them the first time.
 name: app
 on:
   push:
@@ -12,10 +21,14 @@ permissions:
 concurrency:
   group: app-${{ github.ref }}
   cancel-in-progress: true
+env:
+  TTH_BUILD: ${{ github.run_number }}
 jobs:
   android:
     runs-on: ubuntu-latest
     timeout-minutes: 100
+    env:
+      HAS_STORE_KEY: ${{ secrets.ANDROID_KEYSTORE_B64 != '' && secrets.ANDROID_KEYSTORE_PASSWORD != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -40,6 +53,27 @@ jobs:
         with:
           name: android
           path: out/
+      - name: Signed builds for the stores (only with [store] in the message and the key in the secrets)
+        if: contains(github.event.head_commit.message, '[store]') && env.HAS_STORE_KEY == 'true'
+        working-directory: android
+        env:
+          ANDROID_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          TTH_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          echo "$ANDROID_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          export TTH_KEYSTORE="$RUNNER_TEMP/upload.jks"
+          ./gradlew --no-daemon bundleRelease assembleRelease
+          mkdir -p ../store
+          cp app/build/outputs/bundle/release/app-release.aab ../store/thirteenth-hour-store.aab
+          cp app/build/outputs/apk/release/app-release.apk ../store/thirteenth-hour-store.apk
+          rm -f "$RUNNER_TEMP/upload.jks"
+          ls -la ../store
+      - uses: actions/upload-artifact@v4
+        if: contains(github.event.head_commit.message, '[store]') && env.HAS_STORE_KEY == 'true'
+        with:
+          name: android-store
+          path: store/
+          retention-days: 7
       - name: Put the test file on the release page
         env:
           GH_TOKEN: ${{ github.token }}
@@ -92,6 +126,8 @@ jobs:
   ios:
     runs-on: macos-latest
     timeout-minutes: 100
+    env:
+      HAS_APPLE_KEY: ${{ secrets.ASC_KEY_ID != '' && secrets.ASC_ISSUER_ID != '' && secrets.ASC_KEY_P8 != '' && secrets.APPLE_TEAM_ID != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -107,6 +143,24 @@ jobs:
         run: |
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build-device CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build | tail -25
           ls -la build-device/Build/Products/Release-iphoneos/
+      # NEVER RUN YET (no Apple account on 2026-11-28). Xcode makes the certificate and profile itself with the API key.
+      - name: Signed archive for the App Store (only with [store] in the message and the keys in the secrets)
+        if: contains(github.event.head_commit.message, '[store]') && env.HAS_APPLE_KEY == 'true'
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          SEND: ${{ contains(github.event.head_commit.message, '[testflight]') && 'upload' || 'export' }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/keys"
+          printf '%s' "$ASC_KEY_P8" > "$RUNNER_TEMP/keys/AuthKey_$ASC_KEY_ID.p8"
+          AUTH="-allowProvisioningUpdates -authenticationKeyPath $RUNNER_TEMP/keys/AuthKey_$ASC_KEY_ID.p8 -authenticationKeyID $ASC_KEY_ID -authenticationKeyIssuerID $ASC_ISSUER_ID"
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -archivePath build-store/App.xcarchive $AUTH DEVELOPMENT_TEAM="$APPLE_TEAM_ID" CURRENT_PROJECT_VERSION="$TTH_BUILD" archive | tail -25
+          sed "s/__TEAM__/$APPLE_TEAM_ID/; s/__SEND__/$SEND/" ios/ExportOptions.plist > "$RUNNER_TEMP/ExportOptions.plist"
+          xcodebuild -exportArchive -archivePath build-store/App.xcarchive -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath build-store/export $AUTH | tail -25
+          rm -rf "$RUNNER_TEMP/keys"
+          ls -la build-store/export || true
       - name: A test copy with the self-test inside
         run: |
           cp tools/ci/selftest.js www/selftest.js
