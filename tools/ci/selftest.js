@@ -38,6 +38,9 @@
       return Promise.all(jobs).then(function () { return { n: localStorage.length, kept: r.keys.length, miss: miss, diff: diff }; });
     });
   };
+  // the copy follows a quarter of a second behind each save, and the slow test devices save their own "that was slow"
+  // notes all the time: look again a few times before calling it different
+  var settled = async function () { var s; for (var i = 0; i < 8; i++) { s = await mirrored(); if (!s.miss.length && !s.diff.length) break; await sleep(1200); } return s; };
   var skipStory = function () { var s = document.querySelector('#kmIntro .skip'); if (s) s.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); return !!s; };
 
   async function house(n) {
@@ -83,7 +86,7 @@
       } else { ok(__r8.backOnce() && document.getElementById('nbP').classList.contains('hidden'), 'back closes the notebook (no back key on this device, asked directly)'); }
       __h.openNotebook('how'); await sleep(1500); await shot('6-settings'); document.getElementById('nbClose').click();
       await sleep(1500);
-      var s = await mirrored(); say('INFO saved names=' + s.n + ' kept in app storage=' + s.kept);
+      var s = await settled(); say('INFO saved names=' + s.n + ' kept in app storage=' + s.kept);
       ok(s.n >= 4 && !s.miss.length && !s.diff.length, 'everything saved is in the app\'s own storage, word for word' + (s.miss.length + s.diff.length ? ' missing=' + s.miss.join(' ') + ' different=' + s.diff.join(' ') : ''));
       ok(/Sam/.test(rawGet.call(localStorage, 'tth.kmhouse.v1') || ''), 'the house save holds the kids');
       // now what a tablet may do behind the game's back: empty the page's storage. Then a full restart.
@@ -115,7 +118,7 @@
       await sleep(4000);
       ok(!document.getElementById('title'), 'home from Couch World: no title, the kids climb out of the couch');
       await shot('11-home');
-      var s2 = await mirrored();
+      var s2 = await settled();
       ok(!s2.miss.length && !s2.diff.length, 'app storage still matches after Couch World (' + s2.n + ' names)');
       await setStep(5);
       say('DONE');
