@@ -5,14 +5,21 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#15111c">
+<!-- ship round 8: the clock icon for a home screen, a bookmark and the browser tab -->
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="13th Hour">
 <title>The Thirteenth Hour</title>
 <style>
   /* One kit for the whole house: paper, a dark ink outline and a hard little shadow, so everything feels like a thing you can press. */
   :root { --ink:#1b1424; --paper:#f4ecdc; --paper2:#e7dabd; --gold:#d6b26a; --plum:#3a2340; --teal:#2f6b63; --keira:#7a2e3a; --mila:#eaa63c;
     --edge:2.5px solid var(--ink); --drop:0 4px 0 var(--ink), 0 14px 28px rgba(0,0,0,.32);
-    --safe-top: env(safe-area-inset-top,0px); --safe-bot: env(safe-area-inset-bottom,0px);
+    /* ship round 8: the app on Android hands over its notch and bar sizes as --safe-area-inset-* (older tablets have no env()) */
+    --safe-top: max(env(safe-area-inset-top,0px), var(--safe-area-inset-top,0px)); --safe-bot: max(env(safe-area-inset-bottom,0px), var(--safe-area-inset-bottom,0px));
+    --safe-l: max(env(safe-area-inset-left,0px), var(--safe-area-inset-left,0px)); --safe-r: max(env(safe-area-inset-right,0px), var(--safe-area-inset-right,0px));
     --face-k:none; --face-m:none; }
-  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
   html,body { margin:0; height:100%; overflow:hidden; background:#15111c; touch-action:none; overscroll-behavior:none; font-family:'Nunito',system-ui,sans-serif; color:var(--paper); }
   #c { position:fixed; inset:0; width:100%; height:100%; display:block; }
   .hidden { display:none !important; }
@@ -22,27 +29,27 @@
   /* ----- top of the screen ----- */
   .pill { position:fixed; top:calc(var(--safe-top) + 12px); height:40px; padding:0 13px 0 9px; border-radius:20px; display:flex; align-items:center; gap:7px;
     background:var(--paper); color:var(--ink); border:var(--edge); box-shadow:0 3px 0 var(--ink); font-weight:800; font-size:17px; font-variant-numeric:tabular-nums; z-index:5; }
-  #wallet { left:12px; }
+  #wallet { left:calc(12px + var(--safe-l)); }
   #wallet.pop { animation:pop .5s; }
   @keyframes pop { 40% { transform:scale(1.18); } }
   .cn { display:inline-block; width:18px; height:18px; border-radius:50%; background:radial-gradient(circle at 35% 35%,#fbe9ae,#d6b26a 55%,#9a7a34); box-shadow:inset 0 0 0 2px rgba(110,80,20,.4); vertical-align:-3px; margin-right:5px; flex:none; }
   #wallet .cn { width:20px; height:20px; margin:0; }
-  #who { right:12px; height:44px; padding:0 9px 0 0; border-radius:22px; gap:8px; font-family:'Fraunces',serif; font-size:16px; }
+  #who { right:calc(12px + var(--safe-r)); height:44px; padding:0 9px 0 0; border-radius:22px; gap:8px; font-family:'Fraunces',serif; font-size:16px; }
   #who::before { content:''; width:44px; height:44px; margin:-2.5px 0 -2.5px -2.5px; border-radius:50%; border:var(--edge); background:var(--face-k) center/cover; box-shadow:inset 0 0 0 2px var(--keira); flex:none; }
   #who::after { content:''; width:28px; height:28px; border-radius:50%; border:2px solid var(--ink); background:var(--face-m) center/cover; filter:saturate(.7); opacity:.85; flex:none; }
   #who[data-hero=mila]::before { background-image:var(--face-m); box-shadow:inset 0 0 0 2px var(--mila); }
   #who[data-hero=mila]::after { background-image:var(--face-k); }
   #who:active, #helpBtn:active { transform:translateY(2px); box-shadow:0 1px 0 var(--ink); }
-  #dayPill { left:12px; top:calc(var(--safe-top) + 98px); height:26px; padding:0 10px 0 26px; font-size:12px; font-weight:800; letter-spacing:.04em; box-shadow:0 2px 0 var(--ink); border-width:2px; pointer-events:none; }
+  #dayPill { left:calc(12px + var(--safe-l)); top:calc(var(--safe-top) + 98px); height:26px; padding:0 10px 0 26px; font-size:12px; font-weight:800; letter-spacing:.04em; box-shadow:0 2px 0 var(--ink); border-width:2px; pointer-events:none; }
   body.inroad #dayPill { display:none; }
   #dayPill::before { content:''; position:absolute; left:8px; top:6px; width:11px; height:11px; border-radius:50%; background:#f0c24a; box-shadow:0 0 0 2px rgba(240,194,74,.3); }
   #dayPill[data-phase=evening]::before { background:#e2703a; } #dayPill[data-phase=night]::before { background:#f4ecdc; box-shadow:inset -4px -2px 0 #3a2340; }
-  #buddy { left:12px; top:calc(var(--safe-top) + 60px); height:30px; padding:0 11px; font-size:13px; font-weight:700; box-shadow:0 2px 0 var(--ink); border-width:2px; }
+  #buddy { left:calc(12px + var(--safe-l)); top:calc(var(--safe-top) + 60px); height:30px; padding:0 11px; font-size:13px; font-weight:700; box-shadow:0 2px 0 var(--ink); border-width:2px; }
   #helpBtn { position:fixed; left:50%; margin-left:-19px; top:calc(var(--safe-top) + 12px); z-index:5; width:38px; height:38px; border-radius:50%; border:var(--edge); font:800 18px 'Fraunces',serif; color:var(--ink); background:var(--paper); box-shadow:0 3px 0 var(--ink); }
   #toast { display:none; }
 
   /* ----- the to-do notepad: yellow lined paper, so it never reads as a button or a speech bubble ----- */
-  #quest { position:fixed; right:12px; top:calc(var(--safe-top) + 68px); width:218px; z-index:5; color:#2a2238; background:#ffe680; background-image:repeating-linear-gradient(transparent 0 25px, rgba(60,90,160,.22) 25px 26px); background-position:0 37px;
+  #quest { position:fixed; right:calc(12px + var(--safe-r)); top:calc(var(--safe-top) + 68px); width:218px; z-index:5; color:#2a2238; background:#ffe680; background-image:repeating-linear-gradient(transparent 0 25px, rgba(60,90,160,.22) 25px 26px); background-position:0 37px;
     border:var(--edge); border-radius:3px 3px 12px 3px; box-shadow:0 3px 0 var(--ink), 0 10px 22px rgba(0,0,0,.28); transform:rotate(1.2deg); transform-origin:100% 0; }
   #quest::before { content:''; position:absolute; left:50%; top:-9px; width:54px; height:16px; margin-left:-27px; background:rgba(244,236,220,.75); border:1.5px solid rgba(27,20,36,.35); transform:rotate(-3deg); pointer-events:none; }
   #quest .top { display:flex; align-items:center; width:100%; height:36px; padding:0 10px 0 12px; gap:8px; background:none; font:800 12px 'Nunito',sans-serif; letter-spacing:.14em; text-transform:uppercase; color:var(--keira); border-bottom:2px solid rgba(190,60,60,.5); }
@@ -419,6 +426,9 @@
   #fade.on { opacity:1; }
   #loading { position:fixed; inset:0; display:grid; place-items:center; background:radial-gradient(circle at 50% 40%,#2c2140,#120d18); z-index:32; text-align:center; padding:24px; }
   #loading { font-family:'Fraunces',serif; font-size:22px; opacity:.85; }
+  /* ship round 8: the same clock as the app's opening picture, so the app goes from one to the other without a blink */
+  #loading { padding-top:230px; opacity:1; color:rgba(244,236,220,.85); }   /* solid: the buttons behind used to show through */
+  #loading::before { content:''; position:absolute; left:50%; top:50%; width:132px; height:132px; margin:-66px 0 0 -66px; background:url(./clock-256.png) center/contain no-repeat; }
   .card { max-width:360px; }
   .card .kicker { letter-spacing:.2em; text-transform:uppercase; font-size:12px; opacity:.7; }
   .card h1 { font-family:'Fraunces',serif; font-weight:800; font-size:40px; line-height:1; margin:10px 0 12px; color:#f6e6bd; text-shadow:0 2px 0 #3a2340, 0 10px 30px rgba(0,0,0,.6); }
@@ -440,7 +450,7 @@
   @keyframes heart { from { transform:translate(-50%,0) scale(.6); opacity:1; } to { transform:translate(-50%,-90px) scale(1.2); opacity:0; } }
   @media (prefers-reduced-motion: reduce) { .bubIn, .sheet, #card, .stamp, .shout .ch.on { animation:none !important; } }
 </style>
-  <script type="module" crossorigin src="./assets/index-DSsc8XGm.js"></script>
+  <script type="module" crossorigin src="./assets/index-C1Rnvh6u.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-BXYXs1w3.css">
 </head>
 <body>
