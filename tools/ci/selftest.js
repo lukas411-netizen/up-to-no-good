@@ -35,7 +35,14 @@
   // second behind each save, and the slow test devices save their own "that was slow" notes every second or so, so
   // each name is looked at on its own: the app's copy is read, then the page's value at that same moment, and a name
   // that differs is looked at again (up to twelve times) before it is called different.
-  var sameOnce = function (k) { return P.get({ key: k }).then(function (g) { var here = rawGet.call(localStorage, k); return g.value == null ? 'miss' : g.value === here ? '' : 'diff'; }); };
+  // The freeze log is not part of the game: on this slow test tablet nearly every frame counts as a freeze, so the log is rewritten
+  // several times a second and its copy is always a write or two behind. For that one name the copy passes when its newest entry is
+  // within two minutes of the page's newest (it is following, not stuck). Every other name must match word for word.
+  var newestAt = function (v) { try { var a = JSON.parse(v), m = 0; for (var i = 0; i < a.length; i++) if (a[i] && a[i].at > m) m = a[i].at; return m; } catch (e) { return -1; } };
+  var sameOnce = function (k) { return P.get({ key: k }).then(function (g) { var here = rawGet.call(localStorage, k);
+    if (g.value == null) return 'miss'; if (g.value === here) return '';
+    if (/freezes\.v1$/.test(k)) { var a = newestAt(g.value), b = newestAt(here); return a > 0 && b > 0 && Math.abs(a - b) < 120000 ? '' : 'diff'; }
+    return 'diff'; }); };
   var mirrored = async function (tries) {
     var r = await P.keys(), names = [], miss = [], diff = [];
     for (var i = 0; i < localStorage.length; i++) names.push(localStorage.key(i));
