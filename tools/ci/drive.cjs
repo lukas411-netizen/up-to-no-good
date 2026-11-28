@@ -8,23 +8,43 @@ const fs = require('fs'), path = require('path');
 const [os, outArg, sim] = process.argv.slice(2);
 const OUT = path.resolve(outArg || 'shots'); fs.mkdirSync(OUT, { recursive: true });
 const PKG = 'com.thirteenthhour.game';
-const sh = (cmd, opt = {}) => { try { return execSync(cmd, { stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 256 << 20, timeout: 120000, ...opt }).toString(); } catch (e) { console.log('  (command failed: ' + cmd.slice(0, 80) + ' :: ' + String(e.stderr || e.message).slice(0, 200) + ')'); return ''; } };
+const sh = (cmd, opt = {}) => { try { return execSync(cmd, { stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 256 << 20, timeout: 120000, killSignal: 'SIGKILL', ...opt }).toString(); } catch (e) { console.log('  (command failed: ' + cmd.slice(0, 80) + ' :: ' + String(e.stderr || e.message).slice(0, 200) + ')'); return ''; } };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// A picture must never hold the test up: the cloud's test iPad can take a minute over one, or never answer at all.
+// Pictures are taken one after another in the background, each given 40 s, and the test goes on meanwhile.
+let shooting = Promise.resolve();
+const bg = (cmd, args, ms = 40000) => { shooting = shooting.then(() => new Promise((res) => { let p; try { p = spawn(cmd, args, { stdio: 'ignore' }); } catch { return res(); } const t = setTimeout(() => { try { p.kill('SIGKILL'); } catch { /* gone */ } console.log('  (no picture: ' + String(args[args.length - 1]).split('/').pop() + ')'); }, ms); p.on('exit', () => { clearTimeout(t); res(); }); p.on('error', () => { clearTimeout(t); res(); }); })); };
 const said = [];            // every SELFTEST line, in order
 let iosLog = '', iosProc = null;
+// Android: the device log is a ring that forgets its oldest lines, so it is listened to as it is written (never read
+// back as a whole): the self-test's words are kept here, and anything that smells of a crash goes to the device log file.
+const andSaid = [], andLog = []; let andProc = null, andRest = '', andStop = false;
+function andListen() {
+  andProc = spawn('adb', ['logcat', '-v', 'time', '-T', '1'], { stdio: ['ignore', 'pipe', 'ignore'] });
+  andProc.stdout.on('data', (d) => {
+    const parts = (andRest + d.toString()).split('\n'); andRest = parts.pop();
+    for (const l of parts) {
+      if (l.includes('SELFTEST')) andSaid.push(l.slice(l.indexOf('SELFTEST')));
+      if (/Capacitor|chromium|AndroidRuntime|thirteenthhour|SplashScreen|FATAL|lowmemorykiller|Render process|has died|ANR in|Force finishing/.test(l)) andLog.push(l.slice(0, 600));
+    }
+    if (andLog.length > 20000) andLog.splice(0, 10000);
+  });
+  andProc.on('exit', () => { if (!andStop) setTimeout(andListen, 2000); });
+  andProc.on('error', () => {});
+}
 
 const dev = os === 'android' ? {
   start() { sh(`adb shell am start -n ${PKG}/.MainActivity`); },
   stop() { sh(`adb shell am force-stop ${PKG}`); },
-  shot(name) { const f = path.join(OUT, `android-${name}.png`); spawnSync('sh', ['-c', `adb exec-out screencap -p > "${f}"`]); },
+  shot(name) { const f = path.join(OUT, `android-${name}.png`); spawnSync('sh', ['-c', `adb exec-out screencap -p > "${f}"`], { timeout: 40000, killSignal: 'SIGKILL' }); },
   key() { sh('adb shell input keyevent 4'); },
   async home() { sh('adb shell input keyevent 3'); await sleep(7000); this.shot('home-screen'); this.start(); },
-  lines() { return sh('adb logcat -d -v brief').split('\n').filter((l) => l.includes('SELFTEST')).map((l) => l.slice(l.indexOf('SELFTEST'))); },
-  finish() { fs.writeFileSync(path.join(OUT, 'android-device-log.txt'), sh('adb logcat -d -v time').split('\n').filter((l) => /Capacitor|chromium|AndroidRuntime|thirteenthhour|WebView|SplashScreen|FATAL/.test(l)).slice(-4000).join('\n')); },
+  lines() { return andSaid; },
+  finish() { try { andProc && andProc.kill(); } catch { /* gone */ } fs.writeFileSync(path.join(OUT, 'android-device-log.txt'), andLog.slice(-6000).join('\n')); },
 } : {
   start() { iosProc = spawn('xcrun', ['simctl', 'launch', '--console-pty', sim, PKG], { stdio: ['ignore', 'pipe', 'pipe'] }); const add = (d) => { iosLog += d.toString(); }; iosProc.stdout.on('data', add); iosProc.stderr.on('data', add); },
   stop() { sh(`xcrun simctl terminate ${sim} ${PKG}`); try { iosProc && iosProc.kill(); } catch { /* gone */ } },
-  shot(name) { sh(`xcrun simctl io ${sim} screenshot "${path.join(OUT, `ios-${name}.png`)}"`); },
+  shot(name) { bg('xcrun', ['simctl', 'io', sim, 'screenshot', path.join(OUT, `ios-${name}.png`)]); },
   key() { /* no back key on Apple devices */ },
   async home() { sh(`xcrun simctl launch ${sim} com.apple.Preferences`); await sleep(7000); this.shot('home-screen'); sh(`xcrun simctl launch ${sim} ${PKG}`); },
   lines() { return iosLog.split(/\r?\n/).filter((l) => l.includes('SELFTEST')).map((l) => l.slice(l.indexOf('SELFTEST'))); },
@@ -32,10 +52,10 @@ const dev = os === 'android' ? {
 };
 
 (async () => {
-  if (os === 'android') { sh('adb logcat -c'); sh('adb shell settings put system screen_off_timeout 1800000'); sh('adb shell input keyevent 82'); }
+  if (os === 'android') { sh('adb logcat -G 16M'); sh('adb logcat -c'); sh('adb shell settings put system screen_off_timeout 1800000'); sh('adb shell input keyevent 82'); andListen(); await sleep(1500); }
   dev.start(); const t0 = Date.now(); let seen = 0, done = false, lastWord = Date.now(), timed = 0, restarts = 0;
   await sleep(4000); dev.shot('0-opening');
-  while (!done && Date.now() - t0 < 40 * 60000) {
+  while (!done && Date.now() - t0 < 60 * 60000) {
     await sleep(1500);
     const all = dev.lines();
     for (; seen < all.length; seen++) {
@@ -52,7 +72,7 @@ const dev = os === 'android' ? {
     if (Date.now() - lastWord > 45000 && timed < 12) { dev.shot('quiet-' + (++timed)); lastWord = Date.now(); }
     if (Date.now() - lastWord > 6 * 60000 && timed >= 12) break;
   }
-  dev.shot('99-end'); dev.finish(); if (os === 'ios') dev.stop();
+  dev.shot('99-end'); await Promise.race([shooting, sleep(90000)]); andStop = true; dev.finish(); if (os === 'ios') dev.stop();
   const pass = said.filter((l) => l.startsWith('PASS')).length, fails = said.filter((l) => l.startsWith('FAIL'));
   const sum = [`${os}: ${pass} passed, ${fails.length} failed, ${done ? 'finished' : 'DID NOT FINISH'}, ${restarts} restart(s), ${Math.round((Date.now() - t0) / 1000)} s`, ...said].join('\n');
   fs.writeFileSync(path.join(OUT, `${os}-selftest.txt`), sum + '\n'); console.log('\n' + sum.split('\n')[0]);

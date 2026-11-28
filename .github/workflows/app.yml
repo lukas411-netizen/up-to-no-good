@@ -15,7 +15,7 @@ concurrency:
 jobs:
   android:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -69,8 +69,12 @@ jobs:
           target: google_apis
           profile: pixel_tablet
           disable-animations: true
+          cores: 4
           emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -memory 4096
           script: |
+            adb shell settings put secure immersive_mode_confirmations confirmed
+            adb shell wm size 1280x800
+            adb shell wm density 160
             adb install -r android/app/build/outputs/apk/debug/app-debug.apk
             node tools/ci/drive.cjs android shots
       - name: Leave the pictures where they can be read
@@ -87,7 +91,7 @@ jobs:
           exit 1
   ios:
     runs-on: macos-latest
-    timeout-minutes: 75
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -120,6 +124,8 @@ jobs:
           echo "test iPad: $UDID"
           xcrun simctl boot "$UDID"
           xcrun simctl bootstatus "$UDID" -b
+          open -a Simulator --args -CurrentDeviceUDID "$UDID" || true      # a window on the test iPad, so pictures of it can be taken
+          sleep 20
           xcrun simctl install "$UDID" build-sim/Build/Products/Debug-iphonesimulator/App.app
           node tools/ci/drive.cjs ios shots "$UDID"
       - name: Leave the pictures where they can be read

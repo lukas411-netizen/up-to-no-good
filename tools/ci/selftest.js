@@ -11,7 +11,7 @@
   var ok = function (c, m) { say((c ? 'PASS ' : 'FAIL ') + m); return c; };
   var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   var until = function (fn, ms, what) { var t0 = Date.now(); return new Promise(function (res) { (function go() { var v = false; try { v = fn(); } catch (e) { v = false; } if (v) return res(true); if (Date.now() - t0 > ms) { say('FAIL timed out waiting for ' + what); return res(false); } setTimeout(go, 250); })(); }); };
-  var shot = function (name) { say('SHOT ' + name); return sleep(3500); };
+  var shot = function (name) { say('SHOT ' + name); return sleep(5000); };
   var step = function () { return P.get({ key: 'selftest.step' }).then(function (r) { return Number(r.value || 0); }); };
   var setStep = function (n) { return P.set({ key: 'selftest.step', value: String(n) }); };
   var rawGet = Storage.prototype.getItem, rawSet = Storage.prototype.setItem;      // taken before the game wraps them
@@ -42,17 +42,17 @@
 
   async function house(n) {
     say('STEP ' + n + ' house ' + location.pathname + location.search);
-    if (!(await until(loaded, 240000, 'the house to load'))) return;
+    if (!(await until(loaded, 600000, 'the house to load'))) return;
     say('INFO keep=' + __r8.keep + ' app=' + __r8.APP + ' loaded after ' + Math.round(performance.now()) + ' ms');
     if (n === 0) {
       facts();
       ok(__r8.APP === true, 'the game knows it is inside the app');
       ok(__r8.keep === 'fresh', 'first start is a fresh game (' + __r8.keep + ')');
-      await until(function () { return document.querySelector('#title.on'); }, 60000, 'the title'); await sleep(2500);
+      await until(function () { return document.querySelector('#title.on'); }, 180000, 'the title'); await sleep(2500);
       await shot('1-title');
       ok(!!document.querySelector('#title .begin') && !/Keira|Mila/.test(document.body.innerText), 'the title has Begin and no ready-made pair');
       document.querySelector('#title [data-p=make]').click();
-      await until(function () { return document.querySelector('#makerP.on'); }, 30000, 'the maker'); await sleep(3000);
+      await until(function () { return document.querySelector('#makerP.on'); }, 120000, 'the maker'); await sleep(3000);
       var m = document.getElementById('makerP').__m;
       m.set('keira', { name: 'Sam', boy: true, hair: 'fair', skin: 'deep', build: 0 }); await sleep(1500);
       await shot('2-maker');
@@ -64,19 +64,21 @@
     }
     if (n === 1) {
       ok(__r8.keep === 'whole', 'second start: the page storage is whole (' + __r8.keep + ')');
-      await until(function () { return document.querySelector('#title.on'); }, 60000, 'the title'); await sleep(1500);
+      await until(function () { return document.querySelector('#title.on'); }, 180000, 'the title'); await sleep(1500);
       ok(titleNames() === 'Sam,Ada', 'the title offers the two kids that were made (' + titleNames() + ')');
       document.querySelector('#title .pick button[data-p=keira]').click();
-      await until(function () { return document.getElementById('kmIntro'); }, 30000, 'the first story'); await sleep(6000);
+      await until(function () { return document.getElementById('kmIntro'); }, 120000, 'the first story'); await sleep(6000);
       await shot('3-story');
       ok(skipStory(), 'the first story has its Skip button');
-      await until(function () { return !document.getElementById('kmIntro') && !__h.busy && !document.getElementById('title'); }, 120000, 'the house after the story'); await sleep(4000);
+      await until(function () { return !document.getElementById('kmIntro') && !__h.busy && !document.getElementById('title'); }, 400000, 'the house after the story'); await sleep(4000);
       await shot('4-house');
-      var x0 = __h.me.root.position.x; __h.setStick(1, 0.2); await sleep(2500); __h.setStick(null); await sleep(800);
-      ok(Math.abs(__h.me.root.position.x - x0) > 0.3, 'the kid walks with the stick');
+      // the cloud's test tablet draws a frame or two a second, so the stick is held until the kid has moved, not for a set time
+      var x0 = __h.me.root.position.x; __h.setStick(1, 0.2);
+      var walked = await until(function () { return Math.abs(__h.me.root.position.x - x0) > 0.3; }, 90000, 'the kid to move'); __h.setStick(null); await sleep(800);
+      ok(walked, 'the kid walks with the stick');
       __h.openNotebook('todo'); await sleep(1500); await shot('5-notebook');
       if (OS === 'android') {
-        say('KEY back'); await until(function () { return document.getElementById('nbP').classList.contains('hidden'); }, 20000, 'the back key to close the notebook');
+        say('KEY back'); await until(function () { return document.getElementById('nbP').classList.contains('hidden'); }, 60000, 'the back key to close the notebook');
         ok(document.getElementById('nbP').classList.contains('hidden'), 'the Android back key closes the notebook');
       } else { ok(__r8.backOnce() && document.getElementById('nbP').classList.contains('hidden'), 'back closes the notebook (no back key on this device, asked directly)'); }
       __h.openNotebook('how'); await sleep(1500); await shot('6-settings'); document.getElementById('nbClose').click();
@@ -93,15 +95,15 @@
     }
     if (n === 2) {
       ok(/^restored \d+/.test(__r8.keep), 'after the wipe and a restart the save was put back (' + __r8.keep + ')');
-      await until(function () { return document.querySelector('#title.on'); }, 60000, 'the title'); await sleep(2000);
+      await until(function () { return document.querySelector('#title.on'); }, 180000, 'the title'); await sleep(2000);
       ok(titleNames() === 'Sam,Ada', 'the title offers Sam and Ada again (' + titleNames() + ')');
       await shot('7-restored');
       document.querySelector('#title .pick button[data-p=keira]').click();
       await sleep(1500); skipStory();
-      await until(function () { return !document.getElementById('kmIntro') && !__h.busy && !document.getElementById('title'); }, 120000, 'the house'); await sleep(2000);
+      await until(function () { return !document.getElementById('kmIntro') && !__h.busy && !document.getElementById('title'); }, 400000, 'the house'); await sleep(2000);
       // going to the home screen and back: the game sleeps and wakes
-      say('HOME'); await until(function () { return __r8.asleep; }, 30000, 'the game to fall asleep in the background');
-      var slept = __r8.asleep; await until(function () { return !__r8.asleep; }, 60000, 'the game to wake');
+      say('HOME'); await until(function () { return __r8.asleep; }, 90000, 'the game to fall asleep in the background');
+      var slept = __r8.asleep; await until(function () { return !__r8.asleep; }, 120000, 'the game to wake');
       ok(slept && !__r8.asleep, 'the game sleeps in the background and wakes when it comes back');
       await sleep(1500);
       await setStep(3);
@@ -125,13 +127,13 @@
   async function couch(n) {
     say('STEP ' + n + ' couch ' + location.pathname + location.search);
     if (n !== 3) { say('NOTE couch page opened at step ' + n); return; }
-    if (!(await until(function () { return !!window.__r8; }, 120000, 'Couch World to load'))) return;
+    if (!(await until(function () { return !!window.__r8; }, 600000, 'Couch World to load'))) return;
     ok(__r8.APP === true, 'Couch World is inside the same app');
     var menuUp = function () { var m = document.getElementById('menu'); return !!m && !m.classList.contains('hidden'); };
     await sleep(9000); await shot('8-couch-story');
     if (!menuUp()) {
       if (OS === 'android') { say('KEY back'); } else { __r8.backOnce(); }
-      await until(menuUp, 40000, 'the Couch World start screen after skipping the story');
+      await until(menuUp, 180000, 'the Couch World start screen after skipping the story');
     }
     ok(/\/couch\//.test(location.pathname) && menuUp(), 'back skips the Couch World story and stays in Couch World');
     await sleep(2500); await shot('9-couch-start');
@@ -139,12 +141,12 @@
     await shot('10-couch-run');
     say('HOME'); await sleep(1500);
     var paused = function () { return !document.getElementById('paused').classList.contains('hidden'); };
-    await until(paused, 60000, 'the run to pause in the background');
+    await until(paused, 120000, 'the run to pause in the background');
     ok(paused(), 'going to the home screen pauses the run');
     await sleep(3000);
     document.getElementById('quit').click(); await sleep(2500);
     await setStep(4);
-    if (OS === 'android') { say('KEY back'); await sleep(15000); say('FAIL the back key on the start screen did not go home'); }
+    if (OS === 'android') { say('KEY back'); await sleep(45000); say('FAIL the back key on the start screen did not go home'); }
     else { __r8.backOnce(); }
   }
 
