@@ -52,7 +52,7 @@ const dev = os === 'android' ? {
 };
 
 (async () => {
-  if (os === 'android') { sh('adb logcat -G 16M'); sh('adb logcat -c'); sh('adb shell settings put system screen_off_timeout 1800000'); sh('adb shell input keyevent 82'); andListen(); await sleep(1500); }
+  if (os === 'android') { sh('adb logcat -G 16M'); sh('adb logcat -c'); sh('adb shell settings put system screen_off_timeout 1800000'); sh('adb shell settings put global hide_error_dialogs 1');   /* the slow test tablet's own "Pixel Launcher isn't responding" box sat on the game and swallowed the back key */ sh('adb shell input keyevent 82'); andListen(); await sleep(1500); }
   dev.start(); const t0 = Date.now(); let seen = 0, done = false, lastWord = Date.now(), timed = 0, restarts = 0;
   await sleep(4000); dev.shot('0-opening');
   while (!done && Date.now() - t0 < 60 * 60000) {

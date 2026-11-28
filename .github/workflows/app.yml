@@ -107,6 +107,7 @@ jobs:
           emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -memory 4096
           script: |
             adb shell settings put secure immersive_mode_confirmations confirmed
+            adb shell settings put global hide_error_dialogs 1
             adb shell wm size 1280x800
             adb shell wm density 160
             adb install -r android/app/build/outputs/apk/debug/app-debug.apk
