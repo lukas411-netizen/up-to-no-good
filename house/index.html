@@ -13,7 +13,8 @@
   /* One kit for the whole house: paper, a dark ink outline and a hard little shadow, so everything feels like a thing you can press. */
   :root { --ink:#1b1424; --paper:#f4ecdc; --paper2:#e7dabd; --gold:#d6b26a; --plum:#3a2340; --teal:#2f6b63; --keira:#7a2e3a; --mila:#eaa63c;
     --edge:2.5px solid var(--ink); --drop:0 4px 0 var(--ink), 0 14px 28px rgba(0,0,0,.32);
-    --safe-top: env(safe-area-inset-top,0px); --safe-bot: env(safe-area-inset-bottom,0px); }
+    --safe-top: env(safe-area-inset-top,0px); --safe-bot: env(safe-area-inset-bottom,0px);
+    --face-k:url(./face-keira.jpg); --face-m:url(./face-mila.jpg); }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none; }
   html,body { margin:0; height:100%; overflow:hidden; background:#15111c; touch-action:none; overscroll-behavior:none; font-family:'Nunito',system-ui,sans-serif; color:var(--paper); }
   #c { position:fixed; inset:0; width:100%; height:100%; display:block; }
@@ -30,10 +31,10 @@
   .cn { display:inline-block; width:18px; height:18px; border-radius:50%; background:radial-gradient(circle at 35% 35%,#f3b27a,#c8733a 55%,#8a4a22); box-shadow:inset 0 0 0 2px rgba(90,40,10,.35); vertical-align:-3px; margin-right:5px; flex:none; }
   #wallet .cn { width:20px; height:20px; margin:0; }
   #who { right:12px; height:44px; padding:0 9px 0 0; border-radius:22px; gap:8px; font-family:'Fraunces',serif; font-size:16px; }
-  #who::before { content:''; width:44px; height:44px; margin:-2.5px 0 -2.5px -2.5px; border-radius:50%; border:var(--edge); background:url(./face-keira.jpg) center/cover; box-shadow:inset 0 0 0 2px var(--keira); flex:none; }
-  #who::after { content:''; width:28px; height:28px; border-radius:50%; border:2px solid var(--ink); background:url(./face-mila.jpg) center/cover; filter:saturate(.7); opacity:.85; flex:none; }
-  #who[data-hero=mila]::before { background-image:url(./face-mila.jpg); box-shadow:inset 0 0 0 2px var(--mila); }
-  #who[data-hero=mila]::after { background-image:url(./face-keira.jpg); }
+  #who::before { content:''; width:44px; height:44px; margin:-2.5px 0 -2.5px -2.5px; border-radius:50%; border:var(--edge); background:var(--face-k) center/cover; box-shadow:inset 0 0 0 2px var(--keira); flex:none; }
+  #who::after { content:''; width:28px; height:28px; border-radius:50%; border:2px solid var(--ink); background:var(--face-m) center/cover; filter:saturate(.7); opacity:.85; flex:none; }
+  #who[data-hero=mila]::before { background-image:var(--face-m); box-shadow:inset 0 0 0 2px var(--mila); }
+  #who[data-hero=mila]::after { background-image:var(--face-k); }
   #who:active, #helpBtn:active { transform:translateY(2px); box-shadow:0 1px 0 var(--ink); }
   #dayPill { left:12px; top:calc(var(--safe-top) + 98px); height:26px; padding:0 10px 0 26px; font-size:12px; font-weight:800; letter-spacing:.04em; box-shadow:0 2px 0 var(--ink); border-width:2px; pointer-events:none; }
   body.inroad #dayPill { display:none; }
@@ -231,6 +232,7 @@
   .nbCorner { display:block; width:calc(100% + 26px); margin:2px 0 10px -30px; rotate:.8deg; filter:drop-shadow(3px 4px 0 rgba(27,20,36,.2)); }
   .nbNoMap { margin:30px 0 0 -30px; text-align:center; opacity:.7; } .nbNoMap svg { width:84px; height:84px; opacity:.6; } .nbNoMap p { margin:6px 20px; }
   .nbPage .jn.let li { display:block; } .nbPage .jn.let b { display:block; font:800 11px/18px 'Nunito',sans-serif; letter-spacing:.12em; text-transform:uppercase; color:var(--keira); font-style:normal; }
+  .nbKids i.f { width:34px; height:34px; border-radius:50%; border:2px solid var(--ink); background:var(--paper2) center/cover; flex:none; } .nbKids i.f + i.f { margin-left:-18px; }
   .nbSw { margin-top:8px; } .nbOver { border-color:#8a3a2e; color:#8a3a2e; background:var(--paper2); box-shadow:0 3px 0 #8a3a2e; height:42px; font-size:15px; } .nbBack { height:42px; font-size:15px; background:var(--paper2); }
   .nbHs { display:flex; gap:2px; justify-content:center; text-decoration:none; } .nbH { width:13px; height:13px; fill:none; stroke:rgba(27,20,36,.55); stroke-width:2.2; stroke-linejoin:round; } .nbH.on { fill:#c8403a; stroke:var(--ink); }
   .nbPol button .nbHs { margin:3px 0 -3px; }
@@ -280,8 +282,8 @@
   .bub.raised .tail { display:none; }
   .bub .name { position:absolute; top:-15px; left:12px; height:26px; display:flex; align-items:center; padding:0 10px 0 32px; border-radius:13px; border:2px solid var(--ink); font:800 12px 'Fraunces',serif; letter-spacing:.09em; text-transform:uppercase; color:var(--paper); background:var(--keira); }
   .bub[data-who=mila] .name { background:var(--mila); color:var(--ink); }
-  .bub .name i { position:absolute; left:-6px; top:-6px; width:34px; height:34px; border-radius:50%; border:2px solid var(--ink); background:url(./face-keira.jpg) center/cover; }
-  .bub[data-who=mila] .name i { background-image:url(./face-mila.jpg); }
+  .bub .name i { position:absolute; left:-6px; top:-6px; width:34px; height:34px; border-radius:50%; border:2px solid var(--ink); background:var(--face-k) center/cover; }
+  .bub[data-who=mila] .name i { background-image:var(--face-m); }
   .bub:is([data-who=bertram],[data-who=opal],[data-who=ambrose],[data-who=dot],[data-who=wren],[data-who=tuppence],[data-who='mr nobody']) .name { background:#6b4a2b; padding-left:10px; } .bub:is([data-who=bertram],[data-who=opal],[data-who=ambrose],[data-who=dot],[data-who=wren],[data-who=tuppence],[data-who='mr nobody']) .name i { display:none; }
   .bub .more { position:absolute; right:12px; bottom:3px; width:0; height:0; border:6px solid transparent; border-top:8px solid var(--keira); border-bottom:0; opacity:0; }
   .bub.done .more { opacity:1; animation:nudge .8s infinite; } .bub.auto .more { display:none; }
@@ -309,7 +311,7 @@
   .sheet header > div { flex:1; min-width:0; }
   .sheet .face, .sheet .glyph { width:46px; height:46px; border-radius:50%; border:var(--edge); flex:none; display:grid; place-items:center; background:var(--gold) center/cover; font:800 24px 'Fraunces',serif; font-style:normal; }
   .sheet .glyph svg { width:26px; height:26px; }
-  #bagP .face { background-image:url(./face-keira.jpg); } #bagP[data-who=mila] .face { background-image:url(./face-mila.jpg); }
+  #bagP .face { background-image:var(--face-k); } #bagP[data-who=mila] .face { background-image:var(--face-m); }
   .sheet h2 { font-family:'Fraunces',serif; margin:0; font-size:23px; line-height:1.1; }
   .sheet .sub { margin:2px 0 0; opacity:.7; font-size:13.5px; font-weight:600; }
   .sheet .x { width:38px; height:38px; border-radius:50%; border:var(--edge); background:var(--paper); box-shadow:0 2px 0 var(--ink); color:var(--ink); font-weight:800; font-size:16px; flex:none; }
@@ -394,7 +396,7 @@
   #count13 .say.none { opacity:0; }
   #count13 .say b { font:700 clamp(34px, 9vw, 64px)/1.05 'Fraunces',serif; color:var(--ink); }
   #count13 .say i { display:none; width:clamp(34px, 8vw, 52px); height:clamp(34px, 8vw, 52px); border-radius:50%; border:2.5px solid var(--ink); background:center/cover; flex:none; }
-  #count13 .say i.k { background-image:url(./face-keira.jpg); } #count13 .say i.m { background-image:url(./face-mila.jpg); }
+  #count13 .say i.k { background-image:var(--face-k); } #count13 .say i.m { background-image:var(--face-m); }
   #count13 .say.k i.k, #count13 .say.m i.m, #count13 .say.now i { display:block; }
   #count13 .say.now { background:#ffd98a; animation:now13 .5s ease-in-out infinite alternate; }
   #count13 .say.no { animation:no13 .32s; }
@@ -425,13 +427,13 @@
   @keyframes heart { from { transform:translate(-50%,0) scale(.6); opacity:1; } to { transform:translate(-50%,-90px) scale(1.2); opacity:0; } }
   @media (prefers-reduced-motion: reduce) { .bubIn, .sheet, #card, .stamp, .shout .ch.on { animation:none !important; } }
 </style>
-  <script type="module" crossorigin src="./assets/index-BnsMjsUP.js"></script>
+  <script type="module" crossorigin src="./assets/index-BYY42RJv.js"></script>
 </head>
 <body>
 <canvas id="c"></canvas>
 <div id="quest" class="hidden"></div>
 <div id="wallet" class="pill"><i class="cn"></i><span id="coinN">0</span></div>
-<button id="who" class="pill">Keira</button>
+<button id="who" class="pill"></button>
 <div id="buddy" class="pill hidden"></div>
 <div id="dayPill" class="pill"></div>
 <div id="toast"></div>
@@ -440,7 +442,7 @@
 <button id="helpBtn" aria-label="Controls">?</button>
 <button id="nbBtn" aria-label="Notebook"><svg viewBox="0 0 24 24" fill="none" stroke="#1b1424" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="3" width="14" height="18" rx="2" fill="#7a2e3a"/><rect x="9.5" y="6.5" width="7" height="4.5" rx=".8" fill="#f4ecdc" stroke-width="1.5"/><path d="M11 8.8h4" stroke-width="1.2"/><path d="M3.500 7h4M3.500 12h4M3.500 17h4" stroke-width="2.200"/><path d="M9.500 15h7M9.500 18h5" stroke="#eaa63c" stroke-width="1.500"/></svg><b class="hidden">0</b></button>
 <div id="helpP" class="sheet hidden"><header><i class="glyph">?</i><div><h2>How to get around</h2><p class="sub keysOnly">Keyboard and mouse</p><p class="sub touchOnly">Touch</p></div><button class="x" id="helpClose" aria-label="Close">✕</button></header>
-<div class="help keysOnly"><span class="k"><i class="cap">W</i><i class="cap">A</i><i class="cap">S</i><i class="cap">D</i></span><span>Move. Arrow keys work too.</span><span class="k"><i class="cap">Shift</i></span><span>Hold to stroll</span><span class="k"><i class="cap g">E</i></span><span>Use what is in front of you. Space works too.</span><span class="k"><i class="cap">Click</i></span><span>A thing, to use it. Hold the button down on a shoe, the ball or the dog bed to pick it up.</span><span class="k"><i class="cap">Click floor</i></span><span>Walk there</span><span class="k"><i class="cap">Q</i></span><span>Swap sisters</span><span class="k"><i class="cap">B</i></span><span>Look in the bag. 1 to 6 hold something from the bar. J opens the notebook.</span><span class="k"><i class="cap">Wheel</i></span><span>Zoom</span></div>
+<div class="help keysOnly"><span class="k"><i class="cap">W</i><i class="cap">A</i><i class="cap">S</i><i class="cap">D</i></span><span>Move. Arrow keys work too.</span><span class="k"><i class="cap">Shift</i></span><span>Hold to stroll</span><span class="k"><i class="cap g">E</i></span><span>Use what is in front of you. Space works too.</span><span class="k"><i class="cap">Click</i></span><span>A thing, to use it. Hold the button down on a shoe, the ball or the dog bed to pick it up.</span><span class="k"><i class="cap">Click floor</i></span><span>Walk there</span><span class="k"><i class="cap">Q</i></span><span>{B:Swap sisters/Swap brothers/Swap kids}</span><span class="k"><i class="cap">B</i></span><span>Look in the bag. 1 to 6 hold something from the bar. J opens the notebook.</span><span class="k"><i class="cap">Wheel</i></span><span>Zoom</span></div>
 <div class="help touchOnly"><span class="k"><i class="cap">Drag</i></span><span>Anywhere, to move. Push gently to stroll.</span><span class="k"><i class="cap">Tap</i></span><span>A thing, to use it. Doors open, the piano plays.</span><span class="k"><i class="cap g">Hold</i></span><span>On a thing, to pick it up and carry it. Then tap the floor to put it down.</span><span class="k"><i class="cap">Bag</i></span><span>Tap a pocket to hold what is in it. Tap it again to use it.</span><span class="k"><i class="cap">Tap floor</i></span><span>Walk there</span><span class="k"><i class="cap">Pinch</i></span><span>Zoom in and out</span><span class="k"><i class="cap">Two fingers</i></span><span>Two fingers, to slide the view</span></div></div>
 <div id="stick" class="hidden"><div id="knob"></div></div>
 <div id="bottom"><button id="jumpBtn" class="hidden">Jump in</button><button id="actBtn" class="hidden"></button><div id="toolbar" class="hidden"></div><div id="hotrow"><div id="hotbar"></div><button id="bagBtn" aria-label="Bag"><svg viewBox="0 0 24 24" fill="none" stroke="#1b1424" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z" fill="#b48ad6"/><path d="M9 4.5a3 3 0 0 1 6 0"/><rect x="9" y="12" width="6" height="4" rx="1" fill="#f4ecdc"/></svg><span class="lbl">Bag</span><span class="key keysOnly">B</span></button><button id="shopBtn" aria-label="Fix up the house"><svg viewBox="0 0 24 24" fill="none" stroke="#1b1424" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" fill="#d6b26a"/><rect x="10" y="14" width="4" height="6" fill="#7a2e3a"/></svg><span class="lbl">Fix up the house</span></button></div></div>
