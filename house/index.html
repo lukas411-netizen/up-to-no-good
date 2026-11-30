@@ -346,6 +346,12 @@
   #bagGrid .slot { position:relative; aspect-ratio:1; border-radius:13px; background:var(--paper2); box-shadow:inset 0 2px 5px rgba(60,40,10,.22); outline:1.5px dashed rgba(60,40,10,.28); outline-offset:-5px; display:flex; align-items:center; justify-content:center; font-size:30px; padding:0; color:inherit; }
   #bagGrid .slot.sel { background:#f3d98a; outline:none; border:var(--edge); box-shadow:0 3px 0 var(--ink); transform:translateY(-2px); }
   #bagGrid .slot.sel img { animation:bump .35s; }
+  /* keepsakes: story things that never take a pocket. A brass rim and a little key-ring tag, so they read as kept safe */
+  #bagGrid .slot.keep, #bagGrid2 .slot.keep { background:linear-gradient(180deg,#fbf1cf,#efd796); outline:1.5px solid #b8892e; outline-offset:-4px; }
+  #bagGrid .slot.keep.sel, #bagGrid2 .slot.keep.sel { background:#f3d98a; outline:none; }
+  #bottom .hslot.keep { background:linear-gradient(180deg,#fbf1cf,#efd796); border-color:#8a6420; }
+  #bottom .hslot.keep.on { background:linear-gradient(180deg,#fff3c9,var(--gold)); }
+  #bagGrid .slot.keep::before, #bagGrid2 .slot.keep::before, #bottom .hslot.keep::before { content:''; position:absolute; right:-3px; top:-5px; width:15px; height:15px; background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><circle cx='10' cy='10' r='8' fill='%23f2d27a' stroke='%231b1424' stroke-width='2'/><circle cx='10' cy='10' r='3.6' fill='none' stroke='%231b1424' stroke-width='1.6'/></svg>") center/contain no-repeat; pointer-events:none; }
   #bagGrid .slot.toss::after, #bagGrid2 .slot.toss::after { content:''; position:absolute; left:3px; top:3px; width:22px; height:22px; background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='11' fill='%23fff8e6' stroke='%231b1424' stroke-width='2'/><path d='M7 8.5h10M10 8.5V7h4v1.5M8.3 8.5l.8 9h5.8l.8-9' fill='none' stroke='%231b1424' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/></svg>") center/contain no-repeat; }
   /* one page for both bags: the sister's under, smaller grids of six, Tidy at the top */
   #bagWho { display:none !important; }
@@ -490,7 +496,7 @@
   @keyframes heart { from { transform:translate(-50%,0) scale(.6); opacity:1; } to { transform:translate(-50%,-90px) scale(1.2); opacity:0; } }
   @media (prefers-reduced-motion: reduce) { .bubIn, .sheet, #card, .stamp, .shout .ch.on { animation:none !important; } }
 </style>
-  <script type="module" crossorigin src="./assets/index-CcWtV9sk.js"></script>
+  <script type="module" crossorigin src="./assets/index-BKfIyAQd.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-BXYXs1w3.css">
 </head>
 <body>
