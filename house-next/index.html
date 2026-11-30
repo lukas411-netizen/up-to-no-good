@@ -214,6 +214,18 @@
   .nbQ em.mila { position:absolute; right:6px; bottom:-11px; margin:0; font-size:16px; line-height:19px; background:#fbe6b8; z-index:1; }
   .nbQ.unk { min-height:38px; background:transparent; border-style:dashed; border-color:rgba(27,20,36,.3); box-shadow:none; justify-content:center; } .nbQ.unk > i { width:28px; height:28px; background:transparent; border-color:rgba(27,20,36,.3); color:rgba(27,20,36,.4); font:700 20px 'Caveat',cursive; }
   .nbCl li { gap:8px; padding:0 0 12px; } .nbCl li > i { flex:none; width:34px; height:34px; margin:-3px 0 0 -38px; border-radius:9px; background:#fff; border:2px solid var(--ink); display:grid; place-items:center; font-style:normal; font-size:18px; line-height:1; rotate:-3deg; box-shadow:1px 2px 0 rgba(27,20,36,.18); } .nbCl li:nth-child(even) > i { rotate:2.5deg; }
+  .nbNext { display:grid; gap:9px; margin:0 0 6px -34px !important; }
+  .nbNext li { align-items:center !important; gap:11px !important; min-height:62px; padding:7px 10px 7px 8px !important; background:#fff; border:var(--edge); border-radius:12px; box-shadow:2px 3px 0 rgba(27,20,36,.18); }
+  .nbNext li > i { flex:none; width:46px; height:46px; border-radius:12px; background:#f3d98a; border:2px solid var(--ink); display:grid; place-items:center; }
+  .nbNext li > i svg { width:32px; height:32px; }
+  .nbNext b { display:block; font-size:23px; line-height:25px; } .nbNext span { font:700 14px/18px 'Nunito',sans-serif; opacity:.62 !important; margin-top:2px; }
+  .nbNext li.fresh { animation:nbFresh 1.6s ease-out 2; }
+  @keyframes nbFresh { 0% { box-shadow:0 0 0 0 rgba(242,196,90,.95), 2px 3px 0 rgba(27,20,36,.18); } 100% { box-shadow:0 0 0 14px rgba(242,196,90,0), 2px 3px 0 rgba(27,20,36,.18); } }
+  #nbNew { position:fixed; left:calc(50% - 27px); top:calc(var(--safe-top) + 62px); z-index:6; translate:-50% -8px; display:flex; align-items:center; gap:8px; padding:6px 14px 6px 8px; border:var(--edge); border-radius:12px; background:var(--paper); box-shadow:0 3px 0 var(--ink); color:var(--ink); font:700 22px/24px 'Caveat',cursive; white-space:nowrap; opacity:0; pointer-events:none; rotate:-1.5deg; transition:opacity .35s, translate .35s; }
+  #nbNew::before { content:''; position:absolute; left:50%; top:-9px; margin-left:-8px; width:14px; height:14px; background:var(--paper); border-left:var(--edge); border-top:var(--edge); rotate:45deg; }
+  #nbNew i { flex:none; width:30px; height:30px; border-radius:9px; background:#f3d98a; border:2px solid var(--ink); display:grid; place-items:center; } #nbNew i svg { width:22px; height:22px; }
+  #nbNew.on { opacity:1; translate:-50% 0; pointer-events:auto; }
+  body.scene #nbNew, body.intalk #nbNew { opacity:0; pointer-events:none; }
   .nbS { margin:10px 0 6px; font:800 12px/28px 'Nunito',sans-serif; letter-spacing:.14em; text-transform:uppercase; color:var(--keira); }
   .nbCh li { align-items:center; gap:10px; min-height:44px; padding:0 0 12px; }
   .nbCh .pic { flex:none; width:42px; height:42px; margin-left:-36px; border-radius:11px; border:var(--edge); background:#fff; display:grid; place-items:center; rotate:-3deg; box-shadow:2px 2px 0 rgba(27,20,36,.2); } .nbCh li:nth-child(even) .pic { rotate:2.5deg; } .nbCh .pic svg { width:28px; height:28px; }
@@ -346,6 +358,12 @@
   #bagGrid .slot { position:relative; aspect-ratio:1; border-radius:13px; background:var(--paper2); box-shadow:inset 0 2px 5px rgba(60,40,10,.22); outline:1.5px dashed rgba(60,40,10,.28); outline-offset:-5px; display:flex; align-items:center; justify-content:center; font-size:30px; padding:0; color:inherit; }
   #bagGrid .slot.sel { background:#f3d98a; outline:none; border:var(--edge); box-shadow:0 3px 0 var(--ink); transform:translateY(-2px); }
   #bagGrid .slot.sel img { animation:bump .35s; }
+  /* keepsakes: story things that never take a pocket. A brass rim and a little key-ring tag, so they read as kept safe */
+  #bagGrid .slot.keep, #bagGrid2 .slot.keep { background:linear-gradient(180deg,#fbf1cf,#efd796); outline:1.5px solid #b8892e; outline-offset:-4px; }
+  #bagGrid .slot.keep.sel, #bagGrid2 .slot.keep.sel { background:#f3d98a; outline:none; }
+  #bottom .hslot.keep { background:linear-gradient(180deg,#fbf1cf,#efd796); border-color:#8a6420; }
+  #bottom .hslot.keep.on { background:linear-gradient(180deg,#fff3c9,var(--gold)); }
+  #bagGrid .slot.keep::before, #bagGrid2 .slot.keep::before, #bottom .hslot.keep::before { content:''; position:absolute; right:-3px; top:-5px; width:15px; height:15px; background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><circle cx='10' cy='10' r='8' fill='%23f2d27a' stroke='%231b1424' stroke-width='2'/><circle cx='10' cy='10' r='3.6' fill='none' stroke='%231b1424' stroke-width='1.6'/></svg>") center/contain no-repeat; pointer-events:none; }
   #bagGrid .slot.toss::after, #bagGrid2 .slot.toss::after { content:''; position:absolute; left:3px; top:3px; width:22px; height:22px; background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='11' fill='%23fff8e6' stroke='%231b1424' stroke-width='2'/><path d='M7 8.5h10M10 8.5V7h4v1.5M8.3 8.5l.8 9h5.8l.8-9' fill='none' stroke='%231b1424' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/></svg>") center/contain no-repeat; }
   /* one page for both bags: the sister's under, smaller grids of six, Tidy at the top */
   #bagWho { display:none !important; }
@@ -490,7 +508,7 @@
   @keyframes heart { from { transform:translate(-50%,0) scale(.6); opacity:1; } to { transform:translate(-50%,-90px) scale(1.2); opacity:0; } }
   @media (prefers-reduced-motion: reduce) { .bubIn, .sheet, #card, .stamp, .shout .ch.on { animation:none !important; } }
 </style>
-  <script type="module" crossorigin src="./assets/index-DAZps6s8.js"></script>
+  <script type="module" crossorigin src="./assets/index-Be32rUiW.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-BXYXs1w3.css">
 </head>
 <body>
