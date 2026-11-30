@@ -1,0 +1,61 @@
+android: 24 passed, 0 failed, finished, 1 restart(s), 626 s
+STEP 0 house /
+INFO keep=fresh app=true loaded after 106708 ms
+INFO os=android screen=1280x800 dpr=1 gl=Android Emulator OpenGL ES Translator (Google SwiftShader)
+INFO ua=Mozilla/5.0 (Linux; Android 15; sdk_gphone64_x86_64 Build/AE3A.240806.043; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/124.0.6367.219 Safari/537.36
+INFO safe top=0px bottom=0px left=0px right=0px native-top=0px native-bottom=0px
+INFO plugins=App,SystemBars,Store,SplashScreen,CapacitorCookies,WebView,Preferences,CapacitorHttp
+INFO fonts=Fraunces:true Nunito:true Caveat:false
+PASS the game knows it is inside the app
+PASS first start is a fresh game (fresh)
+SHOT 1-title
+PASS the title has Begin and no ready-made pair
+SHOT 2-maker
+STEP 1 house /
+INFO keep=whole app=true loaded after 90736 ms
+PASS second start: the page storage is whole (whole)
+PASS the title offers the two kids that were made (Sam,Ada)
+SHOT 3-story
+PASS the first story has its Skip button
+SHOT 4-house
+PASS the kid walks with the stick
+SHOT 5-notebook
+KEY back
+PASS the Android back key closes the notebook
+SHOT 6-settings
+SHOT 6b-grownups
+PASS Settings opens the grown-ups page (privacy and version)
+PASS no rating button before the story is finished
+KEY back
+PASS the Android back key closes the grown-ups page and leaves the notebook open
+PASS the store plugin is in the app
+INFO age check=off
+PASS the age check ran and told the page one word and no age (off)
+INFO saved names=7 kept in app storage=7
+PASS everything saved is in the app's own storage, word for word
+PASS the house save holds the kids
+PASS the page storage is emptied
+RESTART
+STEP 2 house /
+INFO keep=restored 8 app=true loaded after 100144 ms
+PASS after the wipe and a restart the save was put back (restored 8)
+PASS the title offers Sam and Ada again (Sam,Ada)
+SHOT 7-restored
+HOME
+PASS the game sleeps in the background and wakes when it comes back
+STEP 3 couch /couch/index.html?from=house&hero=keira
+PASS Couch World is inside the same app
+SHOT 8-couch-story
+KEY back
+PASS back skips the Couch World story and stays in Couch World
+SHOT 9-couch-start
+SHOT 10-couch-run
+HOME
+PASS going to the home screen pauses the run
+KEY back
+STEP 4 house /index.html
+INFO keep=whole app=true loaded after 93304 ms
+PASS home from Couch World: no title, the kids climb out of the couch
+SHOT 11-home
+PASS app storage still matches after Couch World (12 names)
+DONE
