@@ -364,7 +364,7 @@
   #bagTidy { margin-left:auto; height:32px; padding:0 14px; border-radius:16px; font-weight:800; font-size:14px; background:var(--paper); color:var(--ink); border:var(--edge); box-shadow:0 2px 0 var(--ink); }
   /* phones on their side: the two bags side by side so the buttons stay on screen */
   @media (max-height:520px) {
-    #bagP.sheet { left:50%; right:auto; top:50%; bottom:auto; width:min(800px, calc(100vw - 20px)); transform:translate(-50%,-50%); max-height:calc(100vh - 12px); padding:10px 14px 12px; border-radius:18px; }
+    #bagP.sheet { left:50%; right:auto; top:50%; bottom:auto; width:min(800px, calc(100vw - 20px)); max-width:none; margin:0; transform:translate(-50%,-50%); max-height:calc(100vh - 12px); padding:10px 14px 12px; border-radius:18px; }
     #bagP header { margin-bottom:4px; } #bagP h2 { font-size:19px; } #bagP header .face { width:32px; height:32px; }
     #bagCols { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
     #bagCols .bagHead { margin:2px 2px 4px; }
