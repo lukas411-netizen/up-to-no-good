@@ -133,7 +133,7 @@
   @media (max-width:400px) { #bottom #hotrow button { width:42px; height:42px; } #hotrow, #hotbar { gap:5px; } }
 
   /* ----- the bag bar: all twelve pockets, the thing in her hand lifted and gold ----- */
-  #helpBtn, #bagBtn, #hotrow #bagBtn, #shopBtn, #hotrow #shopBtn.crowd, #hotrow #shopBtn, #quest { display:none !important; }
+  #helpBtn, #shopBtn, #hotrow #shopBtn.crowd, #hotrow #shopBtn, #quest { display:none !important; }
   #hotrow { padding:6px; border-radius:18px; background:rgba(27,20,36,.5); border:2px solid rgba(27,20,36,.85); box-shadow:0 6px 18px rgba(0,0,0,.3); pointer-events:auto; }
   #hotbar { display:grid; grid-template-columns:repeat(6, 46px); gap:5px; }
   /* round 7: the row of pockets says what it is (Luke: "i cant find the bag thing"). A small paper tag stitched to its top edge. */
@@ -346,6 +346,40 @@
   #bagGrid .slot { position:relative; aspect-ratio:1; border-radius:13px; background:var(--paper2); box-shadow:inset 0 2px 5px rgba(60,40,10,.22); outline:1.5px dashed rgba(60,40,10,.28); outline-offset:-5px; display:flex; align-items:center; justify-content:center; font-size:30px; padding:0; color:inherit; }
   #bagGrid .slot.sel { background:#f3d98a; outline:none; border:var(--edge); box-shadow:0 3px 0 var(--ink); transform:translateY(-2px); }
   #bagGrid .slot.sel img { animation:bump .35s; }
+  #bagGrid .slot.toss::after, #bagGrid2 .slot.toss::after { content:''; position:absolute; left:3px; top:3px; width:22px; height:22px; background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='11' fill='%23fff8e6' stroke='%231b1424' stroke-width='2'/><path d='M7 8.5h10M10 8.5V7h4v1.5M8.3 8.5l.8 9h5.8l.8-9' fill='none' stroke='%231b1424' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/></svg>") center/contain no-repeat; }
+  /* one page for both bags: the sister's under, smaller grids of six, Tidy at the top */
+  #bagWho { display:none !important; }
+  #bagP { max-height:calc(100vh - 16px); overflow-y:auto; }
+  #bagGrid, #bagGrid2 { display:grid; grid-template-columns:repeat(6, 1fr); gap:6px; }
+  #bagGrid2 .slot { position:relative; aspect-ratio:1; border-radius:11px; background:var(--paper2); box-shadow:inset 0 2px 5px rgba(60,40,10,.22); outline:1.5px dashed rgba(60,40,10,.28); outline-offset:-5px; display:flex; align-items:center; justify-content:center; padding:0; color:inherit; }
+  #bagGrid .slot, #bagGrid2 .slot { border-radius:11px; min-width:0; }
+  #bagGrid2 .slot.sel { background:#f3d98a; outline:none; border:var(--edge); box-shadow:0 3px 0 var(--ink); transform:translateY(-2px); }
+  #bagGrid2 .slot b { position:absolute; right:2px; bottom:2px; min-width:18px; height:18px; padding:0 4px; border-radius:9px; background:var(--ink); color:var(--paper); font:800 11px 'Nunito',sans-serif; display:grid; place-items:center; }
+  #bagGrid .slot b { right:2px; bottom:2px; min-width:18px; height:18px; font-size:11px; }
+  #bagGrid2 .slot.toss::after, #bagGrid .slot.toss::after { width:18px; height:18px; left:2px; top:2px; }
+  .bagHead { display:flex; align-items:center; gap:8px; margin:10px 2px 6px; font:800 15px 'Fraunces',serif; }
+  .bagHead:first-of-type { margin-top:0; }
+  .bagHead span { font:800 12px 'Nunito',sans-serif; padding:1px 8px; border-radius:9px; background:var(--paper2); }
+  .bagHead span.full { background:#e8b9a8; color:#7a2414; }
+  #bagTidy { margin-left:auto; height:32px; padding:0 14px; border-radius:16px; font-weight:800; font-size:14px; background:var(--paper); color:var(--ink); border:var(--edge); box-shadow:0 2px 0 var(--ink); }
+  /* phones on their side: the two bags side by side so the buttons stay on screen */
+  @media (max-height:520px) {
+    #bagP.sheet { left:50%; right:auto; top:50%; bottom:auto; width:min(800px, calc(100vw - 20px)); max-width:none; margin:0; transform:translate(-50%,-50%); max-height:calc(100vh - 12px); padding:10px 14px 12px; border-radius:18px; }
+    #bagP header { margin-bottom:4px; } #bagP h2 { font-size:19px; } #bagP header .face { width:32px; height:32px; }
+    #bagCols { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    #bagCols .bagHead { margin:2px 2px 4px; }
+    #bagGrid, #bagGrid2 { gap:5px; }
+    #bagInfo { min-height:0; margin-top:8px; gap:10px; align-items:center; } #bagInfo p { display:none; } #bagInfo h3 { font-size:16px; margin-bottom:6px; }
+    #bagInfo .ico.big { width:40px; height:40px; } #bagInfo .opts button { height:36px; padding:0 14px; font-size:14px; }
+  }
+  /* the Bag tag on the pockets is a real button now (Luke: "some people may never figure out the long press") */
+  #hotrow { margin-top:16px; }
+  #hotrow::before { content:none !important; }
+  #bottom #hotrow #bagBtn { position:absolute; z-index:2; left:10px; top:-31px; width:auto; height:31px; margin:0; padding:0 12px 0 8px; border-radius:10px 10px 2px 2px; background:var(--paper); border:2px solid rgba(27,20,36,.85); border-bottom:0; box-shadow:none; display:flex; align-items:center; gap:5px; pointer-events:auto; }
+  #bottom #hotrow #bagBtn svg { width:20px; height:20px; }
+  #bottom #hotrow #bagBtn .lbl { display:inline; font:800 12px 'Nunito',sans-serif; letter-spacing:.6px; text-transform:uppercase; color:var(--ink); }
+  #bottom #hotrow #bagBtn .key { left:auto; right:-10px; top:-8px; }
+  .needRoom { display:inline-flex; align-items:center; gap:6px; font-weight:800; color:#a3361f; } .needRoom .ico { width:30px; height:30px; animation:bump .6s infinite alternate; }
   #bagGrid .slot b { position:absolute; right:4px; bottom:4px; min-width:20px; height:20px; padding:0 5px; border-radius:10px; background:var(--ink); color:var(--paper); font:800 12px 'Nunito',sans-serif; display:grid; place-items:center; }
   #bagInfo { display:flex; gap:12px; min-height:104px; margin-top:14px; }
   #bagInfo > div { flex:1; min-width:0; }
@@ -456,7 +490,7 @@
   @keyframes heart { from { transform:translate(-50%,0) scale(.6); opacity:1; } to { transform:translate(-50%,-90px) scale(1.2); opacity:0; } }
   @media (prefers-reduced-motion: reduce) { .bubIn, .sheet, #card, .stamp, .shout .ch.on { animation:none !important; } }
 </style>
-  <script type="module" crossorigin src="./assets/index-bvjmopOA.js"></script>
+  <script type="module" crossorigin src="./assets/index-B_azSHeL.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-BXYXs1w3.css">
 </head>
 <body>
@@ -477,7 +511,7 @@
 <div id="stick" class="hidden"><div id="knob"></div></div>
 <div id="bottom"><button id="jumpBtn" class="hidden">Jump in</button><button id="actBtn" class="hidden"></button><div id="toolbar" class="hidden"></div><div id="hotrow"><div id="hotbar"></div><button id="bagBtn" aria-label="Bag"><svg viewBox="0 0 24 24" fill="none" stroke="#1b1424" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z" fill="#b48ad6"/><path d="M9 4.5a3 3 0 0 1 6 0"/><rect x="9" y="12" width="6" height="4" rx="1" fill="#f4ecdc"/></svg><span class="lbl">Bag</span><span class="key keysOnly">B</span></button><button id="shopBtn" aria-label="Fix up the house"><svg viewBox="0 0 24 24" fill="none" stroke="#1b1424" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" fill="#d6b26a"/><rect x="10" y="14" width="4" height="6" fill="#7a2e3a"/></svg><span class="lbl">Fix up the house</span></button></div></div>
 <div id="journalP" class="sheet hidden"><header><i class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="#f4ecdc" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z" fill="#f4ecdc" stroke="#1b1424"/><path d="M6 3v18M9.5 8h5M9.5 12h5" stroke="#1b1424"/></svg></i><div><h2>Keira's notebook</h2><p class="sub">With notes in the margin by Mila, who was not asked.</p></div><button class="x" id="journalClose" aria-label="Close"></button></header><div class="jtabs"></div><div class="jpage"></div></div>
-<div id="bagP" class="sheet hidden"><div id="bagWho"><button data-w="keira">Keira</button><button data-w="mila">Mila</button></div><header><i class="face"></i><div><h2 id="bagTitle">Keira's bag</h2><p class="sub" id="bagSub">Things you've picked up around the house.</p></div><button class="x" id="bagClose" aria-label="Close"></button></header><div id="bagGrid"></div><div id="bagInfo"></div></div>
+<div id="bagP" class="sheet hidden"><div id="bagWho"><button data-w="keira">Keira</button><button data-w="mila">Mila</button></div><header><i class="face"></i><div><h2 id="bagTitle">Keira's bag</h2><p class="sub" id="bagSub">Things you've picked up around the house.</p></div><button class="x" id="bagClose" aria-label="Close"></button></header><div id="bagCols"><div class="bcol"><div class="bagHead"><b id="bagMeName"></b><span id="bagMeN"></span><button id="bagTidy">Tidy</button></div><div id="bagGrid"></div></div><div class="bcol"><div class="bagHead"><b id="bagOtherName"></b><span id="bagOtherN"></span></div><div id="bagGrid2"></div></div></div><div id="bagInfo"></div></div>
 <div id="wardP" class="sheet hidden"><header><i class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="#1b1424" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7a2 2 0 1 0-2-2" /><path d="M12 7v2l8 6a1 1 0 0 1-.6 1.8H4.600a1 1 0 0 1-.6-1.8L12 9" fill="#f4ecdc"/></svg></i><div><h2 id="wardTitle">Clothes</h2><p class="sub">Earned around the house and inside the couch.</p></div><button class="x" id="wardClose" aria-label="Close"></button></header><div id="wardList"></div></div>
 <div id="shop" class="sheet hidden"><header><i class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="#1b1424" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" fill="#f4ecdc"/><rect x="10" y="14" width="4" height="6" fill="#7a2e3a"/></svg></i><div><h2>Fix up the house</h2><p class="sub">Chores, the garden and the couch all pay.</p></div><button class="x" id="shopClose" aria-label="Close"></button></header><div id="shopList"></div></div>
 <div id="fridgeP" class="sheet hidden"><header><i class="glyph" style="background-color:#a9d3cf"><svg viewBox="0 0 24 24" fill="none" stroke="#1b1424" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="3" width="12" height="18" rx="2" fill="#f4ecdc"/><path d="M6 10h12M9 6v2M9 13v3"/></svg></i><div><h2>The fridge</h2><p class="sub" id="fridgeNote"></p></div><button class="x" id="fridgeClose" aria-label="Close"></button></header><div id="fridgeList"></div><div id="fridgeCold"></div></div>
