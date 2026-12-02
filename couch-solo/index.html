@@ -368,7 +368,7 @@
     --slab:'Alfa Slab One','Rockwell',serif; --type:'Special Elite','Courier New',monospace; --mark:'Permanent Marker','Comic Sans MS',cursive; --toy:'Titan One','Arial Black',sans-serif;
     --lift:0 3px 0 rgba(0,0,0,.45), 0 8px 14px rgba(0,0,0,.4); }
   body { font-family:var(--type); }
-  .tapeb, #wallet, .chip, #home, #overHouse, #quit, #bookBack, #houseBtn, #bookBtn { background:var(--tapec) !important; color:var(--ink) !important; border:0 !important; outline:0 !important; border-radius:0 !important; box-shadow:0 2px 5px rgba(0,0,0,.45) !important;
+  .tapeb, #wallet, .chip, #home, #shareBtn, #overHouse, #quit, #bookBack, #houseBtn, #bookBtn { background:var(--tapec) !important; color:var(--ink) !important; border:0 !important; outline:0 !important; border-radius:0 !important; box-shadow:0 2px 5px rgba(0,0,0,.45) !important;
     font:400 16px/1 var(--type) !important; letter-spacing:0 !important; padding:7px 11px 4px !important; text-shadow:none !important; height:auto !important; min-width:0 !important; min-height:0 !important; width:auto !important;
     clip-path:polygon(0 0,98% 0,100% 30%,98% 60%,100% 100%,2% 100%,0 70%,2% 35%); backdrop-filter:none !important; }
   /* ---- title: mismatched letters ---- */
@@ -476,7 +476,7 @@
   .rrow .thumbs img { width:30px; height:30px; background:none; border:0; }
   .rc-next { margin:9px 0 0; padding:0; border:0; border-radius:0; text-align:center; font:400 13.5px/1.35 var(--type) !important; } .rc-next b { color:var(--tealb); font-weight:400; }
   .rc-btns { display:flex; flex-direction:column; align-items:center; gap:14px; margin:0; width:min(300px,100%); pointer-events:auto; } .rc-btns .gobtn { width:100%; flex:none; height:66px; font-size:30px !important; }
-  .rc-btns .row2 { display:flex; gap:14px; } #home, #overHouse { font-size:17px !important; rotate:2deg; cursor:pointer; } #home b, #overHouse b { font:inherit !important; } #overHouse { rotate:-2deg; }
+  .rc-btns .row2 { display:flex; gap:14px; } #home, #shareBtn, #overHouse { font-size:17px !important; rotate:2deg; cursor:pointer; } #home b, #shareBtn b, #overHouse b { font:inherit !important; } #shareBtn { rotate:-2deg; } #overHouse { rotate:-2deg; }
   /* ---- pause and the Book ---- */
   #paused .panel, #book .panel { background:var(--card) !important; color:var(--ink) !important; border:0 !important; border-radius:3px !important; box-shadow:0 14px 26px rgba(0,0,0,.55) !important; }
   #paused .panel { rotate:-1.5deg; padding:26px 26px 24px; gap:18px; } #paused .panel h2 { font:400 30px var(--slab) !important; color:var(--ink) !important; letter-spacing:.05em; text-shadow:none !important; margin:0; }
@@ -621,9 +621,21 @@
   /* round 7 */
   body:has(#toast.show) #static::after { top:calc(var(--safe-top) + 232px); }   /* the CH 13 label keeps clear of the floor card */
   #goalChip .gi img { filter:drop-shadow(0 0 .6px #3a2206) drop-shadow(0 0 .6px #3a2206) saturate(1.5) brightness(.82) contrast(1.25); }   /* the pale pictures (bunny, remote) read on the yellow chip */
+
+  /* round 8: the first climb is taught with a picture, not a sentence: a finger slides (steer), then taps (your move) */
+  #teach { position:fixed; left:50%; bottom:calc(var(--safe-bot) + 92px); width:210px; height:64px; translate:-50% 0; z-index:6; pointer-events:none; opacity:.92; transition:opacity .5s; }
+  #teach.hidden { display:block !important; opacity:0; }
+  #teach .trk { position:absolute; left:18px; right:18px; top:30px; height:4px; border-radius:2px; background:rgba(244,236,220,.55); animation:teachTrk 5s infinite; }
+  #teach .trk::before, #teach .trk::after { content:''; position:absolute; top:-7px; border:9px solid transparent; }
+  #teach .trk::before { left:-20px; border-right-color:rgba(244,236,220,.8); } #teach .trk::after { right:-20px; border-left-color:rgba(244,236,220,.8); }
+  #teach .fing { position:absolute; left:50%; top:14px; width:36px; height:36px; margin-left:-18px; border-radius:50%; background:#f4ecdc; border:3px solid #231a1a; box-shadow:0 3px 0 rgba(0,0,0,.35); animation:teachFing 5s infinite ease-in-out; }
+  #teach .ring { position:absolute; left:50%; top:32px; width:36px; height:36px; margin:-18px 0 0 -18px; border-radius:50%; border:3px solid #ffe2a0; opacity:0; animation:teachRing 5s infinite ease-out; }
+  @keyframes teachFing { 0%,56%,100% { translate:0 0; scale:1; } 14% { translate:-74px 0; } 42% { translate:74px 0; } 66%,82% { scale:.78; } 74%,90% { scale:1; } }
+  @keyframes teachRing { 0%,65% { opacity:0; scale:.6; } 66% { opacity:1; scale:.6; } 80% { opacity:0; scale:2.3; } 81% { opacity:0; scale:.6; } 82% { opacity:1; scale:.6; } 96%,100% { opacity:0; scale:2.3; } }
+  @keyframes teachTrk { 0%,56% { opacity:1; } 62%,94% { opacity:0; } 100% { opacity:1; } }
 </style>
-  <script type="module" crossorigin src="./assets/palettes-CzT4CLnr.js"></script>
-  <script type="module" crossorigin src="./assets/main-CzPrSFvS.js"></script>
+  <script type="module" crossorigin src="./assets/palettes-DV2mFTPs.js"></script>
+  <script type="module" crossorigin src="./assets/main-uVHMzKoS.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/main-tl7LHQLU.css">
 </head>
 <body data-edition="bday">
@@ -681,6 +693,7 @@
 <div id="curse" class="hidden"></div>
 <div id="combo" class="hidden"><b>x2</b><span></span></div>
 <div id="hint" class="hidden">Drag to steer · Tap to kick</div>
+<div id="teach" class="hidden" aria-hidden="true"><i class="trk"></i><i class="fing"></i><i class="ring"></i></div>
 
 <div id="pops" class="layer"></div>
 <div id="flash"></div>
@@ -697,7 +710,7 @@
   </div>
   <div class="rc-btns">
     <button id="again" class="gobtn">AGAIN</button>
-    <div class="row2"><button id="home"><b>home</b></button><button id="overHouse" class="hidden"><b>back to the house</b></button></div>
+    <div class="row2"><button id="home"><b>home</b></button><button id="shareBtn" class="hidden"><b>share</b></button><button id="overHouse" class="hidden"><b>back to the house</b></button></div>
   </div>
 </div>
 
