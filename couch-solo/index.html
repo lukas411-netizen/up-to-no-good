@@ -618,9 +618,12 @@
   #calBtn b { display:block; font:400 34px/1 var(--slab); padding:5px 0 0; } #calBtn i { display:block; font:400 10.5px/1.1 var(--type); font-style:normal; opacity:.8; padding:0 3px; }
   #calBtn em { position:absolute; right:-8px; top:-8px; min-width:22px; height:22px; border-radius:50%; background:var(--tick); color:var(--tickink); font:400 12px/23px var(--slab); font-style:normal; box-shadow:0 2px 0 rgba(0,0,0,.35); }
   #calBtn.played b { opacity:.45; } #calBtn:active { transform:translate(0,-98%) rotate(2.5deg) scale(.96); }
+  /* round 7 */
+  body:has(#toast.show) #static::after { top:calc(var(--safe-top) + 232px); }   /* the CH 13 label keeps clear of the floor card */
+  #goalChip .gi img { filter:drop-shadow(0 0 .6px #3a2206) drop-shadow(0 0 .6px #3a2206) saturate(1.5) brightness(.82) contrast(1.25); }   /* the pale pictures (bunny, remote) read on the yellow chip */
 </style>
   <script type="module" crossorigin src="./assets/palettes-CzT4CLnr.js"></script>
-  <script type="module" crossorigin src="./assets/main-Bz2SWtex.js"></script>
+  <script type="module" crossorigin src="./assets/main-CzPrSFvS.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/main-tl7LHQLU.css">
 </head>
 <body data-edition="bday">
