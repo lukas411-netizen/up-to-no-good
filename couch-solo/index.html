@@ -639,6 +639,7 @@
   #rollChip { position:absolute; left:calc(13px + var(--safe-l)); top:calc(var(--safe-top) + 224px); width:40px; height:40px; border-radius:50%; display:grid; place-items:center; color:#fff7e6; font:400 18px/1 var(--slab); padding-top:2px; box-sizing:border-box; font-variant-numeric:tabular-nums;
     background:radial-gradient(circle at 38% 30%, #e39a62, #b9602f 58%, #7c3916); box-shadow:inset 0 0 0 2px rgba(60,24,10,.5), inset 0 0 0 5px rgba(255,236,200,.16), inset 0 -5px 8px rgba(0,0,0,.25), 0 3px 0 rgba(0,0,0,.4); text-shadow:0 1px 0 rgba(60,24,10,.8); }
   #rollChip.hot { box-shadow:inset 0 0 0 2px rgba(60,24,10,.5), inset 0 0 0 5px rgba(255,236,200,.16), inset 0 -5px 8px rgba(0,0,0,.25), 0 3px 0 rgba(0,0,0,.4), 0 0 0 3px rgba(242,193,78,.75), 0 0 14px rgba(242,193,78,.6); }
+  #rollChip.tell::after { content:'new seats in a row'; position:absolute; left:48px; top:8px; white-space:nowrap; background:var(--card); color:var(--ink); font:400 12px/1 var(--type); letter-spacing:.06em; padding:6px 8px 4px; border-radius:2px; box-shadow:0 2px 0 rgba(0,0,0,.35); rotate:-2deg; animation:rolltell 4.2s ease both; } @keyframes rolltell { 0% { opacity:0; transform:translateX(-8px); } 8%, 85% { opacity:1; transform:none; } 100% { opacity:0; } }
   #rollChip.lost { animation:rolldrop .7s cubic-bezier(.5,0,.9,.4) forwards; } @keyframes rolldrop { 15% { transform:translate(3px,-8px) rotate(-12deg); } 100% { transform:translate(26px,170px) rotate(160deg); opacity:0; } }
   /* your best coming up: a tag hung under the height */
   #bestTag { position:absolute; left:50%; top:calc(var(--safe-top) + 58px); transform:translateX(-50%) rotate(-2deg); background:#f3e8cf; color:var(--ink); border:1.5px solid #c8283a; border-radius:2px; padding:4px 8px 2px; font:400 15px/1 var(--slab); white-space:nowrap; box-shadow:0 2px 0 rgba(0,0,0,.4); font-variant-numeric:tabular-nums; }
@@ -673,7 +674,7 @@
   .frow small.sg { opacity:1; color:#7a4a12; } .frow small.sg.unseen { color:inherit; opacity:.5; }
 </style>
   <script type="module" crossorigin src="./assets/palettes-DV2mFTPs.js"></script>
-  <script type="module" crossorigin src="./assets/main-CZfvQrHt.js"></script>
+  <script type="module" crossorigin src="./assets/main-BkLFwJfD.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/main-tl7LHQLU.css">
 </head>
 <body data-edition="bday">
