@@ -589,9 +589,38 @@
   .srow.sw i u { position:absolute; left:3px; top:3px; width:24px; height:24px; border-radius:50%; background:var(--card); box-shadow:0 2px 0 rgba(0,0,0,.35); transition:left .15s; }
   .srow.sw.on i { background:var(--tealb); } .srow.sw.on i u { left:27px; }
   .grown p { margin:0 0 12px; font:400 15px/1.4 var(--type); } .grown b { font:400 16px var(--slab); letter-spacing:.02em; } .grown .fine { opacity:.65; font-size:13px; border-top:1.5px dashed var(--ink); padding-top:12px; margin-top:16px; }
+
+  /* ============ round 6 ============ */
+  /* this floor's goal, as a picture and a count, hanging under the pause button */
+  #goalChip { position:absolute; left:calc(12px + var(--safe-l)); top:calc(var(--safe-top) + 182px); display:flex; align-items:center; gap:5px; height:30px; padding:0 9px 0 5px; background:var(--tapec); color:var(--ink); border:1.5px solid var(--tickink); border-radius:4px; box-shadow:0 2px 0 rgba(0,0,0,.4); font:400 15px/1 var(--slab); rotate:-2deg; font-variant-numeric:tabular-nums; }
+  #goalChip .gi { display:grid; place-items:center; width:22px; height:22px; } #goalChip .gi img, #goalChip .gi svg { width:22px; height:22px; object-fit:contain; display:block; }
+  #goalChip .gi .nut { width:17px; height:17px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#f2b27a,#c06a34 60%,#7a3c18); box-shadow:inset 0 0 0 1.5px rgba(60,24,6,.55); }
+  #goalChip b { font-weight:400; padding-top:2px; } #goalChip b i { font-style:normal; opacity:.55; font-size:12px; } #goalChip b:empty { display:none; } #goalChip .q { font:400 16px var(--slab); }
+  #goalChip.done { background:#dcefd6; } #goalChip.done b { color:#2f7a3a; }
+  .bump { animation:bump .28s cubic-bezier(.3,1.8,.5,1); } @keyframes bump { 35% { scale:1.22; } }
+  #height.bump { animation:bumpH .4s cubic-bezier(.3,1.8,.5,1); } @keyframes bumpH { 35% { scale:1.16; background:var(--tick); } }
+  /* a penny on its way to the counter */
+  .flyc { position:fixed; width:15px; height:15px; margin:-7px 0 0 -7px; border-radius:50%; z-index:7; pointer-events:none; background:radial-gradient(circle at 35% 30%,#f2b27a,#c06a34 60%,#7a3c18); box-shadow:0 1px 2px rgba(0,0,0,.5); transition:transform .34s cubic-bezier(.5,-.3,.8,.6); will-change:transform; }
+  .flyc.s { background:radial-gradient(circle at 35% 30%,#fff,#c9ced6 60%,#7d848e); }
+  /* somebody talking from up in the living room */
+  .pop.say { background:#fbf6ea !important; color:var(--ink) !important; text-transform:none !important; letter-spacing:0 !important; font:400 17px/1.15 var(--type) !important; padding:9px 13px 7px !important; border-radius:14px !important; rotate:-2deg; text-shadow:none !important; box-shadow:0 3px 0 rgba(0,0,0,.3), 0 6px 14px rgba(0,0,0,.4) !important; animation-duration:2.1s !important; animation-name:sayup !important; }
+  @keyframes sayup { 0% { transform:translate(-50%,-30%) scale(.3); opacity:0; } 10% { transform:translate(-50%,-55%) scale(1.06); opacity:1; } 16%, 82% { transform:translate(-50%,-55%) scale(1); opacity:1; } 100% { transform:translate(-50%,-80%) scale(.96); opacity:0; } }
+  /* channel 13: the couch is on television for a few seconds */
+  .tv13 #c { filter:grayscale(1) brightness(1.32); }
+  #static { position:fixed; left:calc(50% - 50vw); width:100vw; top:0; bottom:0; z-index:3; pointer-events:none; opacity:0; background:repeating-linear-gradient(0deg, rgba(0,0,0,.2) 0 2px, transparent 2px 4px); }
+  .tv13 #static { opacity:1; animation:tvroll .32s steps(4) infinite; } @keyframes tvroll { to { background-position:0 4px; } }
+  #static::after { content:'CH 13'; position:absolute; left:50%; margin-left:calc(min(50vw, 230px) * -1 + 14px); top:calc(var(--safe-top) + 148px); font:400 22px/1 var(--type); letter-spacing:.12em; color:#eaffea; text-shadow:0 0 8px rgba(160,255,160,.8), 2px 0 0 rgba(255,0,60,.5), -2px 0 0 rgba(0,160,255,.5); }
+  .tv13 .chip::after { content:'x3'; position:absolute; right:-8px; bottom:-13px; background:var(--red); color:#fff; font:400 13px/1 var(--slab); padding:4px 5px 2px; border-radius:3px; rotate:-6deg; }
+  /* today's couch: the calendar on the wall */
+  #calBtn { all:unset; cursor:pointer; box-sizing:border-box; position:fixed; z-index:6; right:calc(50% - min(50vw, 230px) + 10px); width:74px; padding:0 0 5px; background:#fbf6ea; color:var(--ink); text-align:center; box-shadow:0 3px 0 rgba(0,0,0,.3), 0 6px 14px rgba(0,0,0,.4); transform:translate(0,-100%) rotate(2.5deg); border-radius:2px; }
+  #calBtn::before { content:''; position:absolute; left:50%; top:-7px; width:8px; height:8px; margin-left:-4px; border-radius:50%; background:#8a8a8a; box-shadow:0 1px 0 rgba(0,0,0,.5), inset 0 -2px 0 rgba(0,0,0,.25); }
+  #calBtn u { display:block; text-decoration:none; background:var(--red); color:#fff; font:400 11px/1 var(--slab); letter-spacing:.14em; padding:5px 0 3px; }
+  #calBtn b { display:block; font:400 34px/1 var(--slab); padding:5px 0 0; } #calBtn i { display:block; font:400 10.5px/1.1 var(--type); font-style:normal; opacity:.8; padding:0 3px; }
+  #calBtn em { position:absolute; right:-8px; top:-8px; min-width:22px; height:22px; border-radius:50%; background:var(--tick); color:var(--tickink); font:400 12px/23px var(--slab); font-style:normal; box-shadow:0 2px 0 rgba(0,0,0,.35); }
+  #calBtn.played b { opacity:.45; } #calBtn:active { transform:translate(0,-98%) rotate(2.5deg) scale(.96); }
 </style>
   <script type="module" crossorigin src="./assets/palettes-CzT4CLnr.js"></script>
-  <script type="module" crossorigin src="./assets/main-BOsUjaeD.js"></script>
+  <script type="module" crossorigin src="./assets/main-Bz2SWtex.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/main-tl7LHQLU.css">
 </head>
 <body data-edition="bday">
@@ -636,6 +665,7 @@
   <button id="pauseBtn" aria-label="Pause">II</button>
   <div id="height">0</div>
   <div class="chip"><span class="nut"></span><span id="hudBolts">0</span></div>
+  <div id="goalChip" class="hidden" aria-hidden="true"></div>
   <div id="boostPip"></div>
 </div>
 <div id="kick" class="hidden" aria-hidden="true"><svg viewBox="0 0 60 60"><circle class="bg" cx="30" cy="30" r="25"/><circle class="fg" cx="30" cy="30" r="25" transform="rotate(-90 30 30)"/>
@@ -693,6 +723,8 @@
   </div>
 </div>
 <div id="askCard" class="hidden" aria-live="polite"></div>
+<button id="calBtn" class="hidden" aria-label="Today's couch: one new couch every day"></button>
+<div id="static"></div>
 <div id="dim"></div>
 <div id="fade"></div>
 <div id="toast"></div>
