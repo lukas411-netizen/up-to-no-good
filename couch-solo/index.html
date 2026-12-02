@@ -546,7 +546,7 @@
   #askCard .ct { font:400 12px/1 var(--slab); color:var(--ink); letter-spacing:0; } #askCard.done .ct { color:#2f7a3a; }
   #liftBtn { all:unset; cursor:pointer; align-self:center; display:flex; align-items:center; gap:8px; padding:6px 12px 5px; border-radius:3px; background:rgba(24,16,26,.78); color:var(--card); font:400 15px/1 var(--type); box-shadow:0 2px 5px rgba(0,0,0,.45); }
   #liftBtn svg { width:20px; height:20px; fill:var(--tick); flex:none; } #liftBtn b { font:400 16px/1 var(--slab); color:var(--tick); letter-spacing:.03em; } #liftBtn i { font-style:normal; opacity:.65; font-size:13px; }
-  #dim { position:fixed; left:calc(50% - 50vw); width:100vw; top:0; bottom:0; z-index:4; pointer-events:none; opacity:0; background:radial-gradient(circle at var(--dx,50%) var(--dy,50%), rgba(4,2,8,0) 70px, rgba(4,2,8,.93) 150px); }
+  #dim { position:fixed; left:calc(50% - 50vw); width:100vw; top:0; bottom:0; z-index:4; pointer-events:none; opacity:0; background:radial-gradient(circle at var(--dx,50%) var(--dy,50%), rgba(4,2,8,0) 90px, rgba(4,2,8,.8) 210px); }
   .jarrow { display:flex; align-items:center; gap:11px; padding:9px 4px 9px; border-bottom:1px dotted rgba(35,26,26,.45); }
   .jarrow .mug { flex:none; width:44px; height:44px; border-radius:50%; background:#e9dcc0 center/cover no-repeat; box-shadow:0 2px 0 rgba(0,0,0,.3); }
   .jarrow .tx { flex:1; min-width:0; } .jarrow b { display:block; font:400 16px/1.2 var(--slab); letter-spacing:.02em; } .jarrow small { display:block; font:400 13px/1.3 var(--type); opacity:.8; margin-top:2px; }
@@ -619,7 +619,7 @@
   #calBtn em { position:absolute; right:-8px; top:-8px; min-width:22px; height:22px; border-radius:50%; background:var(--tick); color:var(--tickink); font:400 12px/23px var(--slab); font-style:normal; box-shadow:0 2px 0 rgba(0,0,0,.35); }
   #calBtn.played b { opacity:.45; } #calBtn:active { transform:translate(0,-98%) rotate(2.5deg) scale(.96); }
   /* round 7 */
-  body:has(#toast.show) #static::after { top:calc(var(--safe-top) + 232px); }   /* the CH 13 label keeps clear of the floor card */
+  body:has(#toast.show) #static::after { top:calc(var(--safe-top) + 276px); }   /* the CH 13 label keeps clear of the floor card */
   #goalChip .gi img { filter:drop-shadow(0 0 .6px #3a2206) drop-shadow(0 0 .6px #3a2206) saturate(1.5) brightness(.82) contrast(1.25); }   /* the pale pictures (bunny, remote) read on the yellow chip */
 
   /* round 8: the first climb is taught with a picture, not a sentence: a finger slides (steer), then taps (your move) */
@@ -633,9 +633,47 @@
   @keyframes teachFing { 0%,56%,100% { translate:0 0; scale:1; } 14% { translate:-74px 0; } 42% { translate:74px 0; } 66%,82% { scale:.78; } 74%,90% { scale:1; } }
   @keyframes teachRing { 0%,65% { opacity:0; scale:.6; } 66% { opacity:1; scale:.6; } 80% { opacity:0; scale:2.3; } 81% { opacity:0; scale:.6; } 82% { opacity:1; scale:.6; } 96%,100% { opacity:0; scale:2.3; } }
   @keyframes teachTrk { 0%,56% { opacity:1; } 62%,94% { opacity:0; } 100% { opacity:1; } }
+
+  /* ---- round 9: the one-more-go pull */
+  /* the run of fresh seats: a couch button with the count on it, under the goal chip. Lost, it drops off the picture */
+  #rollChip { position:absolute; left:calc(13px + var(--safe-l)); top:calc(var(--safe-top) + 224px); width:40px; height:40px; border-radius:50%; display:grid; place-items:center; color:#fff7e6; font:400 18px/1 var(--slab); padding-top:2px; box-sizing:border-box; font-variant-numeric:tabular-nums;
+    background:radial-gradient(circle at 38% 30%, #e39a62, #b9602f 58%, #7c3916); box-shadow:inset 0 0 0 2px rgba(60,24,10,.5), inset 0 0 0 5px rgba(255,236,200,.16), inset 0 -5px 8px rgba(0,0,0,.25), 0 3px 0 rgba(0,0,0,.4); text-shadow:0 1px 0 rgba(60,24,10,.8); }
+  #rollChip.hot { box-shadow:inset 0 0 0 2px rgba(60,24,10,.5), inset 0 0 0 5px rgba(255,236,200,.16), inset 0 -5px 8px rgba(0,0,0,.25), 0 3px 0 rgba(0,0,0,.4), 0 0 0 3px rgba(242,193,78,.75), 0 0 14px rgba(242,193,78,.6); }
+  #rollChip.lost { animation:rolldrop .7s cubic-bezier(.5,0,.9,.4) forwards; } @keyframes rolldrop { 15% { transform:translate(3px,-8px) rotate(-12deg); } 100% { transform:translate(26px,170px) rotate(160deg); opacity:0; } }
+  /* your best coming up: a tag hung under the height */
+  #bestTag { position:absolute; left:50%; top:calc(var(--safe-top) + 58px); transform:translateX(-50%) rotate(-2deg); background:#f3e8cf; color:var(--ink); border:1.5px solid #c8283a; border-radius:2px; padding:4px 8px 2px; font:400 15px/1 var(--slab); white-space:nowrap; box-shadow:0 2px 0 rgba(0,0,0,.4); font-variant-numeric:tabular-nums; }
+  #bestTag i { font:400 11px/1 var(--type); font-style:normal; letter-spacing:.08em; text-transform:uppercase; color:#b3261e; margin-right:3px; }
+  #bestTag.gold { background:var(--tick); border-color:var(--tickink); } #bestTag.gold i { color:var(--tickink); }
+  #height.gold { background:var(--tick) !important; }
+  .pop.zone.best { background:#c8283a !important; color:#fff !important; font-size:22px !important; padding:11px 12px 7px 16px !important; }
+  /* a sight ticked off: a small luggage tag beside it */
+  .pop.sight { background:var(--card) !important; color:var(--ink) !important; font:400 15px/1.15 var(--slab) !important; letter-spacing:.02em !important; text-transform:none !important; padding:7px 11px 5px !important; rotate:2deg; text-shadow:none !important; white-space:nowrap; animation-name:sayup !important; animation-duration:2.6s !important; box-shadow:0 3px 0 rgba(0,0,0,.3), 0 6px 14px rgba(0,0,0,.4) !important; -webkit-text-stroke:0 !important; }
+  .pop.sight i { display:block; font:400 10.5px/1.2 var(--type); font-style:normal; letter-spacing:.14em; text-transform:uppercase; color:#b3261e; margin-bottom:2px; }
+  /* the ticket: how close it was */
+  #overGap { margin:9px 14px 2px; text-align:center; }
+  #overGap .gb { position:relative; display:block; height:12px; border:1.5px solid var(--ink); border-radius:7px; background:repeating-linear-gradient(90deg, transparent 0 9px, rgba(35,26,26,.16) 9px 10px); overflow:hidden; }
+  #overGap .gb u { position:absolute; left:0; top:0; bottom:0; background:var(--tealb); border-right:1.5px solid var(--ink); }
+  #overGap p { margin:5px 0 0; font:400 13.5px/1.3 var(--type); } #overGap p b { font:400 15px var(--slab); color:var(--tealb); }
+  #overGap.hot .gb u { background:#c8283a; } #overGap.hot p b { color:#b3261e; } #overGap.hot p { font-weight:700; }
+  #overGap.gold .gb u { background:var(--tick); } #overGap.gold p b { color:#8a5a00; }
+  .rrow .ic .rbtn { display:grid; place-items:center; width:28px; height:28px; border-radius:50%; color:#fff7e6; font:400 13px/1 var(--slab); padding-top:1px; box-sizing:border-box; background:radial-gradient(circle at 38% 30%, #e39a62, #b9602f 58%, #7c3916); box-shadow:inset 0 0 0 1.5px rgba(60,24,10,.5); }
+  .rrow .ic .q13 { display:grid; place-items:center; width:28px; height:28px; border-radius:2px; background:#2a1e2a; color:var(--tick); font:400 17px/1 var(--slab); padding-top:2px; box-sizing:border-box; rotate:-4deg; }
+  /* the note on the wall: thirteen things nobody tells you */
+  #noteBtn { all:unset; cursor:pointer; box-sizing:border-box; position:fixed; z-index:6; left:calc(50% - min(50vw, 230px) + 14px); width:52px; padding:9px 0 5px; background:#efe6c9; color:var(--ink); text-align:center; box-shadow:0 3px 0 rgba(0,0,0,.3), 0 6px 14px rgba(0,0,0,.4); transform:rotate(-4deg); border-radius:1px; font:400 15px/1 var(--slab); }
+  #noteBtn::before { content:''; position:absolute; left:50%; top:-5px; width:9px; height:9px; margin-left:-4px; border-radius:50%; background:#c8352f; box-shadow:0 1px 0 rgba(0,0,0,.5), inset 0 -2px 0 rgba(0,0,0,.25); }
+  #noteBtn u { display:block; text-decoration:none; font:400 26px/1 var(--slab); margin-bottom:3px; order:-1; } #noteBtn { display:flex; flex-wrap:wrap; justify-content:center; align-items:baseline; } #noteBtn u { flex-basis:100%; }
+  #noteBtn i { font:400 12px var(--type); font-style:normal; opacity:.75; } #noteBtn:active { transform:rotate(-4deg) scale(.95); }
+  body:has(.sheet:not(.hidden)) #noteBtn, body:has(#book:not(.hidden)) #noteBtn { display:none; }
+  .secrow { display:flex; align-items:center; gap:11px; padding:10px 4px 9px; border-bottom:1px dotted rgba(35,26,26,.45); }
+  .secrow .no { flex:none; width:36px; height:36px; border-radius:3px; background:#2a1e2a; color:var(--tick); font:400 19px/38px var(--slab); text-align:center; rotate:-3deg; }
+  .secrow .tx { flex:1; min-width:0; } .secrow b { display:block; font:400 16px/1.2 var(--slab); letter-spacing:.02em; } .secrow small { display:block; font:400 13px/1.3 var(--type); opacity:.8; margin-top:2px; }
+  .secrow.unk .no { background:none; color:rgba(35,26,26,.5); border:1.5px dashed rgba(35,26,26,.45); line-height:35px; } .secrow.unk b { font:400 15.5px/1.3 var(--type); font-style:italic; opacity:.78; letter-spacing:0; }
+  .secrow em { flex:none; font:400 13px/1 var(--slab); font-style:normal; letter-spacing:.08em; color:#2f7a3a; border:2px solid #2f7a3a; border-radius:5px; padding:4px 6px 1px; transform:rotate(-8deg); opacity:.88; }
+  .sheet .lede { font:400 13.5px/1.35 var(--type); margin:0 4px 6px; opacity:.85; }
+  .frow small.sg { opacity:1; color:#7a4a12; } .frow small.sg.unseen { color:inherit; opacity:.5; }
 </style>
   <script type="module" crossorigin src="./assets/palettes-DV2mFTPs.js"></script>
-  <script type="module" crossorigin src="./assets/main-_TIg9Y8D.js"></script>
+  <script type="module" crossorigin src="./assets/main-CZfvQrHt.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/main-tl7LHQLU.css">
 </head>
 <body data-edition="bday">
@@ -681,6 +719,8 @@
   <div id="height">0</div>
   <div class="chip"><span class="nut"></span><span id="hudBolts">0</span></div>
   <div id="goalChip" class="hidden" aria-hidden="true"></div>
+  <div id="rollChip" class="hidden" aria-hidden="true"></div>
+  <div id="bestTag" class="hidden" aria-hidden="true"></div>
   <div id="boostPip"></div>
 </div>
 <div id="kick" class="hidden" aria-hidden="true"><svg viewBox="0 0 60 60"><circle class="bg" cx="30" cy="30" r="25"/><circle class="fg" cx="30" cy="30" r="25" transform="rotate(-90 30 30)"/>
@@ -702,6 +742,7 @@
   <div id="recap">
     <div class="rc-head st" style="--i:0"><h2 id="overTitle">Nice climb</h2><span id="newBest">New best</span></div>
     <div class="rc-height st" style="--i:0"><b id="overScore">0 m</b><small>Best <span id="overBest">0 m</span></small></div>
+    <div class="st hidden" id="overGap" style="--i:1"></div>
     <div class="ladder st" id="overLadder" style="--i:1"></div>
     <p class="rc-line st" id="overZone" style="--i:1"></p>
     <div id="overRows"></div>
@@ -740,6 +781,7 @@
 </div>
 <div id="askCard" class="hidden" aria-live="polite"></div>
 <button id="calBtn" class="hidden" aria-label="Today's couch: one new couch every day"></button>
+<button id="noteBtn" class="hidden" aria-label="Thirteen things nobody tells you"></button>
 <div id="static"></div>
 <div id="dim"></div>
 <div id="fade"></div>
