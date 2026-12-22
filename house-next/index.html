@@ -520,13 +520,18 @@
     #hotrow { padding:5px; margin-top:12px; }
     #bottom { bottom:calc(var(--safe-bot) + 6px); gap:6px; }
     .narr { width:min(460px, calc(100vw - 200px)); padding:9px 14px; font-size:15.5px; }
-    /* the notebook uses the whole height and more of the width */
+  }
+  /* a phone on its side (not a short laptop window, where the notebook stays centred with its tabs on screen):
+     the notebook uses the whole height and more of the width */
+  @media (orientation:landscape) and (max-height:520px) and (min-width:560px) and (not ((hover:hover) and (pointer:fine) and (min-width:900px))) {
     #nbP { width:min(640px, calc(100vw - 24px - var(--safe-l) - var(--safe-r))); max-width:none; padding:8px 10px calc(var(--safe-bot) + 8px); }
     #nbP .nbPage { height:calc(100*var(--vh) - var(--safe-top) - var(--safe-bot) - 80px); }
     .nbPol { grid-template-columns:repeat(5, 1fr); }
     /* the notebook's tabs take the top edge, so the money, the notebook button and who-is-playing step out of the way */
     body:has(#nbP:not(.hidden)) :is(#wallet, #who, #nbBtn, #buddy, #dayPill, #nbNew) { opacity:0; pointer-events:none; }
   }
+  /* a laptop with a short window: the notebook's tabs stay on screen */
+  @media (hover:hover) and (pointer:fine) and (min-width:900px) { .nbPage { height:min(calc(62*var(--vh)), 540px, calc(100*var(--vh) - 170px)); } }
   /* small phones standing up (iPhone SE, mini): the bag a touch smaller */
   @media (orientation:portrait) and (max-height:620px) {
     #bottom #hotrow button { width:40px; height:40px; border-radius:11px; }
@@ -540,7 +545,7 @@
   @media (max-height:520px) { #bagCols .bagHead { min-height:34px; align-items:center; } }
   @media (prefers-reduced-motion: reduce) { .bubIn, .sheet, #card, .stamp, .shout .ch.on { animation:none !important; } }
 </style>
-  <script type="module" crossorigin src="./assets/index-BQGbbmQE.js"></script>
+  <script type="module" crossorigin src="./assets/index-C30HTpnn.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-BXYXs1w3.css">
 </head>
 <body>
