@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Move my game</title>
+<style>
+  :root { --ink:#1b1424; --paper:#f4ecdc; --paper2:#e7dabd; --gold:#d6b26a; --teal:#2f6b63; --edge:2.5px solid var(--ink); }
+  html,body { margin:0; min-height:100%; background:#15111c; color:var(--paper); font-family:'Nunito',system-ui,-apple-system,sans-serif; }
+  main { max-width:440px; margin:0 auto; padding:calc(env(safe-area-inset-top) + 28px) 20px 40px; text-align:center; }
+  .card { background:var(--paper); color:var(--ink); border:var(--edge); border-radius:18px; box-shadow:0 4px 0 var(--ink),0 14px 28px rgba(0,0,0,.32); padding:22px 18px; margin-top:18px; }
+  h1 { font:800 28px Georgia,'Fraunces',serif; margin:6px 0 2px; }
+  .pic { font-size:54px; line-height:1; }
+  p { margin:10px 0; font-size:17px; font-weight:700; }
+  .small { font-size:14px; font-weight:600; opacity:.75; }
+  button,.btn { display:block; width:100%; box-sizing:border-box; margin:14px 0 0; padding:18px 12px; border:var(--edge); border-radius:16px; background:var(--gold); color:var(--ink);
+    font:800 22px 'Nunito',system-ui,sans-serif; box-shadow:0 4px 0 var(--ink); cursor:pointer; text-decoration:none; -webkit-tap-highlight-color:transparent; }
+  button:active,.btn:active { transform:translateY(3px); box-shadow:0 1px 0 var(--ink); }
+  .two { background:var(--paper2); font-size:17px; padding:13px 10px; }
+  .go { background:var(--teal); color:var(--paper); }
+  textarea { width:100%; box-sizing:border-box; height:90px; margin-top:12px; font:12px ui-monospace,monospace; border:2px solid var(--ink); border-radius:10px; padding:8px; }
+  .hide { display:none !important; }
+  input[type=file] { display:none; }
+</style>
+</head>
+<body>
+<main>
+  <svg class="art" viewBox="0 0 220 80" width="220" height="80" aria-hidden="true" fill="none" stroke="#f4ecdc" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="8" width="38" height="64" rx="8"/><path d="M28 62h10"/><path d="M78 40h46m-14-14 14 14-14 14" stroke="#d6b26a"/><rect x="146" y="14" width="56" height="38" rx="4"/><path d="M136 66h76l-6-10h-64z"/></svg>
+  <h1>Move my game</h1>
+
+  <!-- On the device that HAS the game -->
+  <section id="send" class="card hide">
+    <p id="sendWhat">This game goes with you.</p>
+    <button id="sendBtn">Send my game</button>
+    <p class="small">Send it to yourself (email or message), then open it on the other device.</p>
+    <div id="sendDone" class="hide">
+      <p><svg viewBox="0 0 24 24" width="22" height="22" style="vertical-align:-4px" fill="none" stroke="#2f6b63" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg> Ready</p>
+      <textarea id="linkBox" readonly></textarea>
+      <button id="copyBtn" class="two">Copy link</button>
+    </div>
+  </section>
+
+  <!-- On the device that GETS the game -->
+  <section id="take" class="card hide">
+    <p>A game came from another device.</p>
+    <p class="small" id="takeWhat"></p>
+    <button id="takeBtn" class="go">Play it here</button>
+    <p class="small">The game already on this device is kept in a spare copy.</p>
+  </section>
+
+  <section id="done" class="card hide">
+    <p><svg viewBox="0 0 24 24" width="48" height="48" style="vertical-align:-4px" fill="none" stroke="#2f6b63" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></p>
+    <p>Game moved.</p>
+    <a id="playLive" class="btn go hide" href="../house/">Play</a>
+    <a id="playNext" class="btn two hide" href="../house-next/">Play the test copy</a>
+  </section>
+
+  <section id="none" class="card hide">
+    <p>No game on this device yet.</p>
+  </section>
+
+  <section class="card" id="fileCard">
+    <button id="fileBtn" class="two">Open a game file</button>
+    <input id="fileIn" type="file" accept=".txt,.game,text/plain,application/octet-stream">
+    <button id="undoBtn" class="two hide">Put back the game this device had</button>
+  </section>
+  <p class="small" id="err" style="color:#f0b0a0"></p>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const SPARE = 'move.before';          // the receiving device's own game, kept before it is replaced
+  const SKIP = new Set([SPARE, 'kmhouse.freezes.v1']); // never carried
+  const LINK_MAX = 60000;               // longer than this goes as a file
+  const err = m => { $('err').textContent = m; };
+
+  const allKeys = () => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (!SKIP.has(k)) o[k] = localStorage.getItem(k); } return o; };
+  const hasGame = o => Object.keys(o).some(k => /^(kmhouse|keiramila|ung_|couch)/.test(k));
+
+  const b64u = bytes => { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+  const unb64u = t => { t = t.replace(/-/g, '+').replace(/_/g, '/'); while (t.length % 4) t += '='; const s = atob(t), b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return b; };
+  const squeeze = async (str, how) => new Uint8Array(await new Response(new Blob([str]).stream().pipeThrough(new (how === 'c' ? CompressionStream : DecompressionStream)('deflate-raw'))).arrayBuffer());
+
+  async function pack() {
+    const json = JSON.stringify({ v: 1, at: Date.now(), keys: allKeys() });
+    if (typeof CompressionStream === 'function') return 'z' + b64u(await squeeze(json, 'c'));
+    return 'j' + b64u(new TextEncoder().encode(json));
+  }
+  async function unpack(t) {
+    t = t.trim(); const i = t.indexOf('#g='); if (i >= 0) t = t.slice(i + 3);
+    const kind = t[0], bytes = unb64u(t.slice(1));
+    const json = kind === 'z' ? new TextDecoder().decode(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()) : new TextDecoder().decode(bytes);
+    const d = JSON.parse(json); if (!d || typeof d.keys !== 'object') throw new Error('bad'); return d;
+  }
+
+  function putIn(keys) {
+    const mine = allKeys();
+    if (hasGame(mine)) localStorage.setItem(SPARE, JSON.stringify({ at: Date.now(), keys: mine }));
+    for (const k of Object.keys(mine)) localStorage.removeItem(k);   // old copies would otherwise restore themselves over the new game
+    for (const [k, v] of Object.entries(keys)) if (typeof v === 'string' && !SKIP.has(k)) localStorage.setItem(k, v);
+    try { sessionStorage.clear(); } catch (e) {}
+  }
+
+  function showDone(keys) {
+    ['send', 'take', 'none'].forEach(s => $(s).classList.add('hide'));
+    $('done').classList.remove('hide');
+    const live = 'kmhouse.v1' in keys, next = 'kmhouse.next.v1' in keys;
+    $('playLive').classList.toggle('hide', !live && next);
+    $('playNext').classList.toggle('hide', !next);
+    history.replaceState(null, '', location.pathname);
+    undoShow();
+  }
+  function undoShow() { $('undoBtn').classList.toggle('hide', !localStorage.getItem(SPARE)); }
+
+  let incoming = null;
+  async function start() {
+    undoShow();
+    if (location.hash.startsWith('#g=')) {
+      try { incoming = await unpack(location.hash); } catch (e) { err('That link is broken. Send it again.'); }
+      if (incoming) { $('take').classList.remove('hide'); $('takeWhat').textContent = 'Sent ' + new Date(incoming.at).toLocaleString(); return; }
+    }
+    if (hasGame(allKeys())) $('send').classList.remove('hide'); else $('none').classList.remove('hide');
+  }
+
+  $('takeBtn').onclick = () => { putIn(incoming.keys); showDone(incoming.keys); };
+
+  $('sendBtn').onclick = async () => {
+    err('');
+    try {
+      const code = await pack();
+      const url = location.origin + location.pathname + '#g=' + code;
+      if (url.length <= LINK_MAX) {
+        $('linkBox').value = url; $('sendDone').classList.remove('hide');
+        if (navigator.share) { try { await navigator.share({ title: 'Our game', url }); } catch (e) {} }
+        else { try { await navigator.clipboard.writeText(url); $('copyBtn').textContent = 'Copied'; } catch (e) {} }
+      } else {
+        const file = new File([code], 'our-game.txt', { type: 'text/plain' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: 'Our game' }); } catch (e) {} }
+        else { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); }
+        $('sendDone').classList.remove('hide'); $('linkBox').classList.add('hide'); $('copyBtn').classList.add('hide');
+        $('sendDone').firstElementChild.textContent = 'Saved as a file. On the other device tap "Open a game file".';
+      }
+    } catch (e) { err('Could not pack the game: ' + e.message); }
+  };
+  $('copyBtn').onclick = async () => { const t = $('linkBox'); t.select(); try { await navigator.clipboard.writeText(t.value); } catch (e) { document.execCommand('copy'); } $('copyBtn').textContent = 'Copied'; };
+
+  $('fileBtn').onclick = () => $('fileIn').click();
+  $('fileIn').onchange = async () => {
+    const f = $('fileIn').files[0]; if (!f) return; err('');
+    try { const d = await unpack(await f.text()); putIn(d.keys); showDone(d.keys); } catch (e) { err('That file is not a game.'); }
+  };
+  $('undoBtn').onclick = () => {
+    const s = JSON.parse(localStorage.getItem(SPARE) || 'null'); if (!s) return;
+    const now = allKeys(); for (const k of Object.keys(now)) localStorage.removeItem(k);
+    for (const [k, v] of Object.entries(s.keys)) localStorage.setItem(k, v);
+    localStorage.removeItem(SPARE); location.replace(location.pathname);
+  };
+  window.addEventListener('hashchange', () => { if (location.hash.startsWith('#g=')) location.reload(); });
+  start();
+})();
+</script>
+</body>
+</html>
