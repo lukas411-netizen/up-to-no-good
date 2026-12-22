@@ -18,7 +18,7 @@
     /* ship round 8: the app on Android hands over its notch and bar sizes as --safe-area-inset-* (older tablets have no env()) */
     --safe-top: max(env(safe-area-inset-top,0px), var(--safe-area-inset-top,0px)); --safe-bot: max(env(safe-area-inset-bottom,0px), var(--safe-area-inset-bottom,0px));
     --safe-l: max(env(safe-area-inset-left,0px), var(--safe-area-inset-left,0px)); --safe-r: max(env(safe-area-inset-right,0px), var(--safe-area-inset-right,0px));
-    --face-k:url(./face-keira.jpg); --face-m:url(./face-mila.jpg); }
+    --vh:1vh; --face-k:url(./face-keira.jpg); --face-m:url(./face-mila.jpg); }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
   html,body { margin:0; height:100%; overflow:hidden; background:#15111c; touch-action:none; overscroll-behavior:none; font-family:'Nunito',system-ui,sans-serif; color:var(--paper); }
   #c { position:fixed; inset:0; width:100%; height:100%; display:block; }
@@ -72,7 +72,7 @@
   .jtabs button { flex:1; height:36px; white-space:nowrap; border:var(--edge); border-bottom:0; border-radius:10px 10px 0 0; background:var(--paper2); font:800 13px 'Nunito',sans-serif; color:var(--ink); opacity:.75; display:flex; align-items:center; justify-content:center; gap:6px; }
   .jtabs button.on { background:#fffbe8; opacity:1; height:40px; margin-top:-4px; }
   .jtabs button span { min-width:20px; height:20px; padding:0 5px; border-radius:10px; background:var(--keira); color:var(--paper); font-size:11.5px; display:grid; place-items:center; }
-  .jpage { border:var(--edge); border-radius:0 0 12px 12px; background:#fffbe8; background-image:linear-gradient(90deg, transparent 33px, rgba(200,70,70,.35) 33px 35px, transparent 35px), repeating-linear-gradient(transparent 0 27px, rgba(60,90,160,.2) 27px 28px); padding:10px 12px 14px 44px; max-height:min(52vh, 430px); overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; font:600 20px/28px 'Caveat',cursive; color:#2a2238; }
+  .jpage { border:var(--edge); border-radius:0 0 12px 12px; background:#fffbe8; background-image:linear-gradient(90deg, transparent 33px, rgba(200,70,70,.35) 33px 35px, transparent 35px), repeating-linear-gradient(transparent 0 27px, rgba(60,90,160,.2) 27px 28px); padding:10px 12px 14px 44px; max-height:min(calc(52*var(--vh)), 430px); overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; font:600 20px/28px 'Caveat',cursive; color:#2a2238; }
   .jpage ul, .jpage ol { list-style:none; margin:0; padding:0; }
   .jpage li { position:relative; display:flex; gap:10px; align-items:flex-start; padding:0 0 12px; }
   .jpage li > div { flex:1; min-width:0; } .jpage b { display:block; font-weight:700; font-size:22px; line-height:28px; } .jpage li span { display:block; opacity:.82; }
@@ -86,7 +86,7 @@
   .jhead.jsub { margin-top:16px; font-size:23px; } .jn li { display:block; padding:4px 10px; margin:0 0 8px; background:#fff; border:1.5px solid rgba(27,20,36,.25); box-shadow:2px 2px 0 rgba(27,20,36,.15); rotate:-0.6deg; font-style:italic; } .jn li:nth-child(even) { rotate:0.7deg; }
   .jhead { margin:0; font:700 26px/28px 'Caveat',cursive; text-decoration:underline; text-decoration-color:var(--keira); text-underline-offset:4px; } .jcount, .jmore, .jnone { margin:0 0 12px; opacity:.6; font-size:18px; } .jmore { margin:4px 0 0; }
   .jpage em.mila { display:inline-block; margin:2px 0 0 8px; padding:0 6px; font:700 18px/24px 'Caveat',cursive; font-style:normal; color:#b06a00; background:rgba(234,166,60,.22); border-radius:4px; }
-  @media (hover:hover) and (pointer:fine) and (min-width:760px) { #journalP { width:480px; } .jpage { max-height:min(60vh, 520px); } }
+  @media (hover:hover) and (pointer:fine) and (min-width:760px) { #journalP { width:480px; } .jpage { max-height:min(calc(60*var(--vh)), 520px); } }
   #quest .moreBtn { display:block; width:100%; height:30px; background:none; font:800 12px 'Nunito',sans-serif; color:#5b2a6b; text-align:left; padding:0 12px; }
   @media (hover:hover) and (pointer:fine) and (min-width:760px) { #quest { width:250px; } }
 
@@ -109,7 +109,7 @@
   /* ----- speech bubbles, thoughts and captions (src/ui.ts moves them every frame) ----- */
   #talk { position:fixed; inset:0; z-index:23; pointer-events:none; overflow:hidden; }
   /* a scene: dark bars slide in top and bottom, the buttons step aside, the view stays straight on */
-  body::before, body::after { content:""; position:fixed; left:0; right:0; height:9vh; background:#17121b; z-index:21; pointer-events:none; transition:transform .45s ease; }
+  body::before, body::after { content:""; position:fixed; left:0; right:0; height:calc(9*var(--vh)); background:#17121b; z-index:21; pointer-events:none; transition:transform .45s ease; }
   body::before { top:0; transform:translateY(-101%); } body::after { bottom:0; transform:translateY(101%); }
   body.scene::before, body.scene::after { transform:none; }
   body.scene #bottom, body.scene #quest, body.scene #wallet, body.scene #who, body.scene #buddy, body.scene #dayPill, body.scene #helpBtn { opacity:0; pointer-events:none; transition:opacity .3s; }
@@ -196,7 +196,7 @@
   .nbTabs button.on { background:#fffbe8; }
   .nbTabs button.clo { background:#e6d3df; height:44px; }   /* the clothes: not a page, it opens the dressing room */
   .nbTabs button span { position:absolute; right:-5px; top:-7px; min-width:19px; height:19px; padding:0 4px; border-radius:10px; background:var(--keira); color:var(--paper); border:2px solid var(--ink); font:800 11px 'Nunito',sans-serif; display:grid; place-items:center; }
-  .nbPage { position:relative; border:var(--edge); border-radius:6px 6px 12px 12px; background:#fffbe8; background-image:linear-gradient(90deg, transparent 33px, rgba(200,70,70,.35) 33px 35px, transparent 35px), repeating-linear-gradient(transparent 0 27px, rgba(60,90,160,.2) 27px 28px); background-attachment:local; padding:6px 12px 16px 44px; height:min(58vh, 480px); overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; font:600 20px/28px 'Caveat',cursive; color:#2a2238; touch-action:pan-y; }
+  .nbPage { position:relative; border:var(--edge); border-radius:6px 6px 12px 12px; background:#fffbe8; background-image:linear-gradient(90deg, transparent 33px, rgba(200,70,70,.35) 33px 35px, transparent 35px), repeating-linear-gradient(transparent 0 27px, rgba(60,90,160,.2) 27px 28px); background-attachment:local; padding:6px 12px 16px 44px; height:min(calc(58*var(--vh)), 480px); overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; font:600 20px/28px 'Caveat',cursive; color:#2a2238; touch-action:pan-y; }
   .nbPage ul, .nbPage ol { list-style:none; margin:0; padding:0; }
   .nbPage li { position:relative; display:flex; gap:10px; align-items:flex-start; padding:0 0 12px; }
   .nbPage li > div { flex:1; min-width:0; } .nbPage b { font-weight:700; } .nbPage .jq b, .nbPage .jc b { display:block; font-size:22px; line-height:28px; } .nbPage li span { display:block; opacity:.82; }
@@ -271,7 +271,7 @@
   .nbFav .pay { background:var(--paper2); } .nbFav li.got .pay { background:#9ed0a6; } .nbFav .pic .ico { width:30px; height:30px; font-size:24px; }
   .nbHelp { margin:12px 0 0 -30px; font-family:'Nunito',sans-serif; } .nbHelp .help { margin:0; }
   .nbPage[data-tab=how] { background-image:none; }
-  @media (hover:hover) and (pointer:fine) and (min-width:900px) { #nbP { width:500px; border-radius:6px 16px 16px 16px; padding-bottom:14px; } .nbPage { height:min(62vh, 540px); } #nbBtn { margin-left:-23px; } }
+  @media (hover:hover) and (pointer:fine) and (min-width:900px) { #nbP { width:500px; border-radius:6px 16px 16px 16px; padding-bottom:14px; } .nbPage { height:min(calc(62*var(--vh)), 540px); } #nbBtn { margin-left:-23px; } }
   /* ----- records ----- */
   #recList { display:grid; grid-template-columns:repeat(2, 1fr); gap:10px; }
   #recList .rec { position:relative; display:flex; align-items:center; gap:10px; min-height:66px; padding:6px 10px 6px 6px; border-radius:12px; border:var(--edge); background:var(--paper2); box-shadow:0 3px 0 var(--ink); color:var(--ink); text-align:left; font:800 14.5px/1.15 'Fraunces',serif; }
@@ -335,10 +335,10 @@
   /* ----- panels: bag, fix up the house, fridge, help ----- */
   .sheet { position:fixed; left:0; right:0; bottom:-3px; padding:16px 16px calc(var(--safe-bot) + 22px); background:var(--paper); color:var(--ink); border:var(--edge); border-radius:22px 22px 0 0;
     background-image:radial-gradient(rgba(120,90,40,.07) 1px, transparent 1.2px); background-size:6px 6px;
-    box-shadow:0 -10px 40px rgba(0,0,0,.45); z-index:8; max-height:74vh; max-width:460px; margin:0 auto; overflow:auto; animation:up .3s ease-out; touch-action:pan-y; }
+    box-shadow:0 -10px 40px rgba(0,0,0,.45); z-index:8; max-height:calc(74*var(--vh)); max-width:460px; margin:0 auto; overflow:auto; animation:up .3s ease-out; touch-action:pan-y; }
   @keyframes up { from { transform:translateY(40%); opacity:0; } }
   @media (hover:hover) and (pointer:fine) and (min-width:900px) {
-    .sheet { left:auto; right:40px; bottom:auto; top:50%; width:440px; margin:0; transform:translateY(-50%); border-radius:20px; padding:18px 18px 20px; box-shadow:0 6px 0 var(--ink), 0 24px 50px rgba(0,0,0,.45); max-height:calc(100vh - 150px); animation:sheetIn .25s ease-out; }
+    .sheet { left:auto; right:40px; bottom:auto; top:50%; width:440px; margin:0; transform:translateY(-50%); border-radius:20px; padding:18px 18px 20px; box-shadow:0 6px 0 var(--ink), 0 24px 50px rgba(0,0,0,.45); max-height:calc(calc(100*var(--vh)) - 150px); animation:sheetIn .25s ease-out; }
     @keyframes sheetIn { from { opacity:0; margin-top:16px; } }
   }
   .sheet header { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
@@ -367,7 +367,7 @@
   #bagGrid .slot.toss::after, #bagGrid2 .slot.toss::after { content:''; position:absolute; left:3px; top:3px; width:22px; height:22px; background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='12' cy='12' r='11' fill='%23fff8e6' stroke='%231b1424' stroke-width='2'/><path d='M7 8.5h10M10 8.5V7h4v1.5M8.3 8.5l.8 9h5.8l.8-9' fill='none' stroke='%231b1424' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/></svg>") center/contain no-repeat; }
   /* one page for both bags: the sister's under, smaller grids of six, Tidy at the top */
   #bagWho { display:none !important; }
-  #bagP { max-height:calc(100vh - 16px); overflow-y:auto; }
+  #bagP { max-height:calc(calc(100*var(--vh)) - 16px); overflow-y:auto; }
   #bagGrid, #bagGrid2 { display:grid; grid-template-columns:repeat(6, 1fr); gap:6px; }
   #bagGrid2 .slot { position:relative; aspect-ratio:1; border-radius:11px; background:var(--paper2); box-shadow:inset 0 2px 5px rgba(60,40,10,.22); outline:1.5px dashed rgba(60,40,10,.28); outline-offset:-5px; display:flex; align-items:center; justify-content:center; padding:0; color:inherit; }
   #bagGrid .slot, #bagGrid2 .slot { border-radius:11px; min-width:0; }
@@ -382,7 +382,7 @@
   #bagTidy { margin-left:auto; height:32px; padding:0 14px; border-radius:16px; font-weight:800; font-size:14px; background:var(--paper); color:var(--ink); border:var(--edge); box-shadow:0 2px 0 var(--ink); }
   /* phones on their side: the two bags side by side so the buttons stay on screen */
   @media (max-height:520px) {
-    #bagP.sheet { left:50%; right:auto; top:50%; bottom:auto; width:min(800px, calc(100vw - 20px)); max-width:none; margin:0; transform:translate(-50%,-50%); max-height:calc(100vh - 12px); padding:10px 14px 12px; border-radius:18px; }
+    #bagP.sheet { left:50%; right:auto; top:50%; bottom:auto; width:min(800px, calc(100vw - 20px)); max-width:none; margin:0; transform:translate(-50%,-50%); max-height:calc(calc(100*var(--vh)) - 12px); padding:10px 14px 12px; border-radius:18px; }
     #bagP header { margin-bottom:4px; } #bagP h2 { font-size:19px; } #bagP header .face { width:32px; height:32px; }
     #bagCols { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
     #bagCols .bagHead { margin:2px 2px 4px; }
@@ -410,7 +410,7 @@
   .ico.big { width:60px; height:60px; margin:0; flex:none; }
   .slotIco { width:80%; height:80%; margin:0; filter:drop-shadow(0 3px 2px rgba(0,0,0,.28)); }
   .flyIcon { position:fixed; z-index:40; font-size:28px; pointer-events:none; transition:transform .7s cubic-bezier(.5,-0.2,.7,1), opacity .7s; }
-  #fridgeP { max-height:calc(100vh - 90px); overflow-y:auto; overscroll-behavior:contain; }
+  #fridgeP { max-height:calc(calc(100*var(--vh)) - 90px); overflow-y:auto; overscroll-behavior:contain; }
   .coldHead { display:flex; align-items:baseline; gap:8px; margin:14px 2px 6px; } .coldHead b { font:800 11px 'Nunito',sans-serif; letter-spacing:.12em; text-transform:uppercase; color:var(--keira); } .coldHead span { font-size:13px; font-weight:600; opacity:.7; }
   .coldGrid { display:grid; grid-template-columns:repeat(8, 1fr); gap:6px; } .coldGrid.in { padding:8px; border-radius:14px; background:#cfe6e2; border:2px solid rgba(27,20,36,.16); }
   .coldGrid .slot { position:relative; aspect-ratio:1; border-radius:10px; background:rgba(255,255,255,.6); box-shadow:inset 0 2px 4px rgba(20,60,60,.18); display:flex; align-items:center; justify-content:center; padding:0; min-width:0; }
@@ -466,7 +466,7 @@
   #flash.on { opacity:1; }
   #flash.dark { background:#05030a; }
   /* number 13: the count before the two keys turn. Paper and ink, like everything in Lakeview. */
-  #count13 { position:fixed; inset:0; z-index:23; display:flex; flex-direction:column; align-items:center; padding-top:calc(var(--safe-top) + 12vh); touch-action:none; cursor:pointer; }
+  #count13 { position:fixed; inset:0; z-index:23; display:flex; flex-direction:column; align-items:center; padding-top:calc(var(--safe-top) + calc(12*var(--vh))); touch-action:none; cursor:pointer; }
   #count13 .say { display:flex; align-items:center; gap:10px; min-width:120px; justify-content:center; padding:10px 26px; border-radius:22px; background:var(--paper); border:var(--edge); box-shadow:var(--drop); transition:transform .16s ease, opacity .16s; }
   #count13 .say.none { opacity:0; }
   #count13 .say b { font:700 clamp(34px, 9vw, 64px)/1.05 'Fraunces',serif; color:var(--ink); }
@@ -493,7 +493,7 @@
   .card p { font-size:16px; line-height:1.45; opacity:.85; margin:0 0 22px; }
   .card button, #mapClose { height:52px; padding:0 30px; border-radius:26px; background:linear-gradient(180deg,#f6e2a8,var(--gold)); color:var(--ink); border:var(--edge); box-shadow:var(--drop); font-weight:800; font-size:17px; }
   #mapP { position:fixed; inset:0; z-index:12; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; background:rgba(10,7,14,.72); padding:20px; }
-  #mapCanvas { width:auto; height:auto; max-width:min(88vw,420px); max-height:72vh; border-radius:6px; box-shadow:0 20px 50px rgba(0,0,0,.6); transform:rotate(-1.5deg); animation:up .4s ease-out; }
+  #mapCanvas { width:auto; height:auto; max-width:min(88vw,420px); max-height:calc(72*var(--vh)); border-radius:6px; box-shadow:0 20px 50px rgba(0,0,0,.6); transform:rotate(-1.5deg); animation:up .4s ease-out; }
   #stick { position:fixed; left:-60px; top:-60px; width:120px; height:120px; border-radius:50%; pointer-events:none; z-index:7;
     background:radial-gradient(circle, rgba(244,236,220,.10), rgba(244,236,220,.22)); border:2px solid rgba(244,236,220,.45); box-shadow:0 0 24px rgba(0,0,0,.25); }
   #near { position:fixed; left:0; top:0; width:0; height:0; pointer-events:none; z-index:4; }
@@ -506,9 +506,41 @@
   .dhs { display:inline-flex; gap:5px; vertical-align:middle; } .dh { width:26px; height:26px; fill:#e4d9bf; stroke:rgba(27,20,36,.55); stroke-width:2.2; stroke-linejoin:round; } .dh.on { fill:#c8403a; stroke:var(--ink); }
   svg.xm { width:16px; height:16px; display:block; margin:auto; }
   @keyframes heart { from { transform:translate(-50%,0) scale(.6); opacity:1; } to { transform:translate(-50%,-90px) scale(1.2); opacity:0; } }
+
+  /* 2026-12-22 phone fit pass (Luke: "a lot of gui stuff didn't scale nicely" on his iPhone).
+     --vh is the height you can really see: iPhone Safari counts the space behind its own bars in vh, so sheets sized
+     in vh ran under the toolbar. dvh is the visible height where the browser knows it. */
+  @supports (height:1dvh) { :root { --vh:1dvh; } }
+  /* a phone on its side: the bag is one row of twelve, a little smaller, so the room stays in view */
+  @media (orientation:landscape) and (max-height:520px) and (min-width:560px) {
+    #hotbar { grid-template-columns:repeat(12, 40px); gap:5px; }
+    #bottom #hotrow button { width:40px; height:40px; border-radius:11px; }
+    #bottom #hotrow button .ico { width:30px; height:30px; }
+    #bottom #hotrow #bagBtn { height:27px; top:-27px; }
+    #hotrow { padding:5px; margin-top:12px; }
+    #bottom { bottom:calc(var(--safe-bot) + 6px); gap:6px; }
+    .narr { width:min(460px, calc(100vw - 200px)); padding:9px 14px; font-size:15.5px; }
+    /* the notebook uses the whole height and more of the width */
+    #nbP { width:min(640px, calc(100vw - 24px - var(--safe-l) - var(--safe-r))); max-width:none; padding:8px 10px calc(var(--safe-bot) + 8px); }
+    #nbP .nbPage { height:calc(100*var(--vh) - var(--safe-top) - var(--safe-bot) - 80px); }
+    .nbPol { grid-template-columns:repeat(5, 1fr); }
+    /* the notebook's tabs take the top edge, so the money, the notebook button and who-is-playing step out of the way */
+    body:has(#nbP:not(.hidden)) :is(#wallet, #who, #nbBtn, #buddy, #dayPill, #nbNew) { opacity:0; pointer-events:none; }
+  }
+  /* small phones standing up (iPhone SE, mini): the bag a touch smaller */
+  @media (orientation:portrait) and (max-height:620px) {
+    #bottom #hotrow button { width:40px; height:40px; border-radius:11px; }
+    #hotbar { grid-template-columns:repeat(6, 40px); gap:5px; }
+    #bottom #hotrow button .ico { width:30px; height:30px; }
+    .narr { padding:10px 14px; font-size:16px; }
+    #bagGrid, #bagGrid2 { gap:5px; }
+    #bagInfo { min-height:0; margin-top:10px; } #bagInfo p { display:none; } #bagInfo .ico.big { width:44px; height:44px; }
+  }
+  /* the two bags side by side start on the same line */
+  @media (max-height:520px) { #bagCols .bagHead { min-height:34px; align-items:center; } }
   @media (prefers-reduced-motion: reduce) { .bubIn, .sheet, #card, .stamp, .shout .ch.on { animation:none !important; } }
 </style>
-  <script type="module" crossorigin src="./assets/index-DBs2NVeO.js"></script>
+  <script type="module" crossorigin src="./assets/index-DiHSIHLP.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-BXYXs1w3.css">
 </head>
 <body>
