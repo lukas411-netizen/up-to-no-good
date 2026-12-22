@@ -145,7 +145,7 @@
   #bottom #toolbar .hslot .pk .ico { width:22px; height:22px; }
   #bottom #hotrow button { box-shadow:0 3px 0 var(--ink); }
   #bottom #hotrow button .ico { width:34px; height:34px; }
-  #bottom .hslot.empty { background:rgba(231,218,189,.5); box-shadow:inset 0 2px 5px rgba(27,20,36,.35); border-color:rgba(27,20,36,.5); opacity:1; }
+  #bottom .hslot.empty { background:rgba(246,236,214,.13); box-shadow:inset 0 2px 5px rgba(10,6,16,.45); border-color:rgba(246,236,214,.24); opacity:1; }   /* polish sweep: an empty pocket is a quiet hollow, not a grey block */
   #bottom #hotrow .hslot.on { background:linear-gradient(180deg,#fff3c9,var(--gold)); translate:0 -6px; box-shadow:0 6px 0 var(--ink), 0 0 0 3px rgba(255,236,170,.75); }
   #bottom .hslot.bump { animation:bump .35s ease-out; }
   @media (min-width:760px) { #hotbar { grid-template-columns:repeat(12, 46px); } }
@@ -531,7 +531,7 @@
     body:has(#nbP:not(.hidden)) :is(#wallet, #who, #nbBtn, #buddy, #dayPill, #nbNew) { opacity:0; pointer-events:none; }
   }
   /* a laptop with a short window: the notebook's tabs stay on screen */
-  @media (hover:hover) and (pointer:fine) and (min-width:900px) { .nbPage { height:min(calc(62*var(--vh)), 540px, calc(100*var(--vh) - 170px)); } }
+  @media (hover:hover) and (pointer:fine) and (min-width:900px) { .nbPage { height:min(calc(62*var(--vh)), 540px, calc(100*var(--vh) - 232px)); } }   /* polish sweep: was 170px; in a short window the tabs and X stay clear of the name pill */
   /* small phones standing up (iPhone SE, mini): the bag a touch smaller */
   @media (orientation:portrait) and (max-height:620px) {
     #bottom #hotrow button { width:40px; height:40px; border-radius:11px; }
@@ -545,7 +545,7 @@
   @media (max-height:520px) { #bagCols .bagHead { min-height:34px; align-items:center; } }
   @media (prefers-reduced-motion: reduce) { .bubIn, .sheet, #card, .stamp, .shout .ch.on { animation:none !important; } }
 </style>
-  <script type="module" crossorigin src="./assets/index-431esTvD.js"></script>
+  <script type="module" crossorigin src="./assets/index-Dl1ecALo.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-BXYXs1w3.css">
 </head>
 <body>
