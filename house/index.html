@@ -223,8 +223,17 @@
   .nbNext li > i { flex:none; width:46px; height:46px; border-radius:12px; background:#f3d98a; border:2px solid var(--ink); display:grid; place-items:center; }
   .nbNext li > i svg { width:32px; height:32px; }
   .nbNext b { display:block; font-size:23px; line-height:25px; } .nbNext span { font:700 14px/18px 'Nunito',sans-serif; opacity:.62 !important; margin-top:2px; }
-  .nbNext li.fresh { animation:nbFresh 1.6s ease-out 2; }
-  @keyframes nbFresh { 0% { box-shadow:0 0 0 0 rgba(242,196,90,.95), 2px 3px 0 rgba(27,20,36,.18); } 100% { box-shadow:0 0 0 14px rgba(242,196,90,0), 2px 3px 0 rgba(27,20,36,.18); } }
+  /* what is new: yellow marker over it and a paper tag, on every page of the notebook */
+  .nbPage [data-new] { --hi:#ffe173; }
+  .nbPage :is(.nbNext li, .nbQ, .nbPol button)[data-new]::before { content:attr(data-new); position:absolute; right:-5px; top:-11px; z-index:2; }
+  .nbTag { display:inline-block; margin:0 7px 0 0; text-decoration:none; }
+  .nbTag, .nbPage :is(.nbNext li, .nbQ, .nbPol button)[data-new]::before { padding:0 9px 1px; border:2px solid var(--ink); border-radius:8px; background:var(--keira); color:#fffbe8; font:700 19px/21px 'Caveat',cursive; rotate:-4deg; box-shadow:1px 2px 0 rgba(27,20,36,.25); animation:nbTagIn .45s .25s cubic-bezier(.3,1.7,.5,1) backwards; }
+  .nbNext li[data-new], .nbQ[data-new], .nbPol button[data-new] { background:var(--hi); }
+  .nbPol button[data-new] { position:relative; }
+  .jq li[data-new] b, .nbCl li[data-new] span { display:inline !important; padding:1px 5px; margin-left:-5px; border-radius:4px 9px 5px 8px; background:var(--hi); -webkit-box-decoration-break:clone; box-decoration-break:clone; opacity:1 !important; }
+  .nbCl li[data-new] > i { background:var(--hi); }
+  @keyframes nbTagIn { from { scale:0; opacity:0; } }
+  .nbTabs .dot { position:absolute; left:4px; top:4px; width:13px; height:13px; border-radius:50%; background:#ffe173; border:2px solid var(--ink); }
   #nbNew { position:fixed; left:calc(50% - 27px); top:calc(var(--safe-top) + 62px); z-index:6; translate:-50% -8px; display:flex; align-items:center; gap:8px; padding:6px 14px 6px 8px; border:var(--edge); border-radius:12px; background:var(--paper); box-shadow:0 3px 0 var(--ink); color:var(--ink); font:700 22px/24px 'Caveat',cursive; white-space:nowrap; opacity:0; pointer-events:none; rotate:-1.5deg; transition:opacity .35s, translate .35s; }
   #nbNew::before { content:''; position:absolute; left:50%; top:-9px; margin-left:-8px; width:14px; height:14px; background:var(--paper); border-left:var(--edge); border-top:var(--edge); rotate:45deg; }
   #nbNew i { flex:none; width:30px; height:30px; border-radius:9px; background:#f3d98a; border:2px solid var(--ink); display:grid; place-items:center; } #nbNew i svg { width:22px; height:22px; }
@@ -570,7 +579,7 @@
   .lostPic { display:inline-block; width:2.1em; height:2.1em; padding:.18em; margin:0 .25em -.7em 0; background:#f2e6c8; border-radius:.35em; box-shadow:0 1px 0 rgba(60,30,10,.35); }
   .lostPic svg { width:100%; height:100%; display:block; }
 </style>
-  <script type="module" crossorigin src="./assets/index-bx5bseMR.js"></script>
+  <script type="module" crossorigin src="./assets/index-bBPGFv7O.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-BXYXs1w3.css">
 </head>
 <body>
