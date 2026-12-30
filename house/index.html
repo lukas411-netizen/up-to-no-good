@@ -293,8 +293,9 @@
   /* ----- records ----- */
   #recList { display:grid; grid-template-columns:repeat(2, 1fr); gap:10px; }
   #recList .rec { position:relative; display:flex; align-items:center; gap:10px; min-height:66px; padding:6px 10px 6px 6px; border-radius:12px; border:var(--edge); background:var(--paper2); box-shadow:0 3px 0 var(--ink); color:var(--ink); text-align:left; font:800 14.5px/1.15 'Fraunces',serif; }
-  #recList .rec > svg { flex:none; width:50px; height:50px; } #recList .rec span { flex:1; min-width:0; } #recList .rec i { position:absolute; right:6px; top:5px; opacity:.75; } #recList .rec i svg { width:17px; height:17px; display:block; }
-  #recList .rec.on { background:linear-gradient(180deg,#fff3c9,var(--gold)); } #recList .rec.on > svg { animation:spin 3s linear infinite; transform-origin:62.5% 50%; }
+  #recList .rec > svg { flex:none; width:56px; height:47px; } #recList .rec span { flex:1; min-width:0; } #recList .rec i { position:absolute; right:6px; top:5px; opacity:.75; } #recList .rec i svg { width:17px; height:17px; display:block; }
+  #recList .rec.on { background:linear-gradient(180deg,#fff3c9,var(--gold)); } #recList .dk { transition:transform .35s; } #recList .rec.on .dk { transform:translateX(3px); } #recList .rec.on .dk > g { animation:spin 1.8s linear infinite; transform-origin:37px 24px; }
+  #recList .rec i.nw { top:-8px; right:auto; left:-7px; opacity:1; } #recList .rec i.nw svg.ink { width:26px; height:26px; } #recList .rec.more { background:none; border-style:dashed; border-color:rgba(27,20,36,.45); box-shadow:none; justify-content:center; } #recList .rec.more svg { width:30px; height:30px; opacity:.4; }
   #recList .rec:active { transform:translateY(2px); box-shadow:0 1px 0 var(--ink); }
   @keyframes spin { to { transform:rotate(360deg); } }
   /* ----- a letter ----- */
@@ -579,7 +580,7 @@
   .lostPic { display:inline-block; width:2.1em; height:2.1em; padding:.18em; margin:0 .25em -.7em 0; background:#f2e6c8; border-radius:.35em; box-shadow:0 1px 0 rgba(60,30,10,.35); }
   .lostPic svg { width:100%; height:100%; display:block; }
 </style>
-  <script type="module" crossorigin src="./assets/index-pDpozCyO.js"></script>
+  <script type="module" crossorigin src="./assets/index-CzCa4Lc2.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-BXYXs1w3.css">
 </head>
 <body>
