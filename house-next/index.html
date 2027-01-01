@@ -45,6 +45,7 @@
   #dayPill::before { content:''; position:absolute; left:8px; top:6px; width:11px; height:11px; border-radius:50%; background:#f0c24a; box-shadow:0 0 0 2px rgba(240,194,74,.3); }
   #dayPill[data-phase=evening]::before { background:#e2703a; } #dayPill[data-phase=night]::before { background:#f4ecdc; box-shadow:inset -4px -2px 0 #3a2340; }
   #mooseB { left:calc(12px + var(--safe-l)); top:calc(var(--safe-top) + 212px); height:34px; padding:0 12px 0 7px; gap:5px; font-size:13px; font-weight:700; box-shadow:0 2px 0 var(--ink); border-width:2px; } #mooseB .paw, #mooseB .paw svg { display:block; width:25px; height:25px; } #mooseB.on { background:linear-gradient(180deg,#fff3c9,var(--gold)); }
+  #dragonB { left:calc(12px + var(--safe-l)); top:calc(var(--safe-top) + 252px); height:34px; padding:0 13px 0 7px; gap:6px; font-size:14px; font-weight:700; box-shadow:0 2px 0 var(--ink); border-width:2px; } #dragonB .paw, #dragonB .paw svg { display:block; width:26px; height:26px; }
   #buddy { left:calc(12px + var(--safe-l)); top:calc(var(--safe-top) + 60px); height:30px; padding:0 11px; font-size:13px; font-weight:700; box-shadow:0 2px 0 var(--ink); border-width:2px; }
   #helpBtn { position:fixed; left:50%; margin-left:-19px; top:calc(var(--safe-top) + 12px); z-index:5; width:38px; height:38px; border-radius:50%; border:var(--edge); font:800 18px 'Fraunces',serif; color:var(--ink); background:var(--paper); box-shadow:0 3px 0 var(--ink); }
   #toast { display:none; }
@@ -113,7 +114,7 @@
   body::before, body::after { content:""; position:fixed; left:0; right:0; height:calc(9*var(--vh)); background:#17121b; z-index:21; pointer-events:none; transition:transform .45s ease; }
   body::before { top:0; transform:translateY(-101%); } body::after { bottom:0; transform:translateY(101%); }
   body.scene::before, body.scene::after { transform:none; }
-  body.scene #bottom, body.scene #quest, body.scene #wallet, body.scene #who, body.scene #buddy, body.scene #mooseB, body.scene #dayPill, body.scene #helpBtn { opacity:0; pointer-events:none; transition:opacity .3s; }
+  body.scene #bottom, body.scene #quest, body.scene #wallet, body.scene #who, body.scene #buddy, body.scene #mooseB, body.scene #dragonB, body.scene #dayPill, body.scene #helpBtn { opacity:0; pointer-events:none; transition:opacity .3s; }
   /* the hotbar: what she can hold, one thing at a time, then the bag and the house list */
   #bottom { flex-direction:column; align-items:center; gap:10px; bottom:calc(var(--safe-bot) + 10px); }
   #bottom > #jumpBtn, #bottom > #actBtn { order:-1; }
@@ -552,7 +553,7 @@
     #nbP .nbPage { height:calc(100*var(--vh) - var(--safe-top) - var(--safe-bot) - 80px); }
     .nbPol { grid-template-columns:repeat(5, 1fr); }
     /* the notebook's tabs take the top edge, so the money, the notebook button and who-is-playing step out of the way */
-    body:has(#nbP:not(.hidden)) :is(#wallet, #who, #nbBtn, #buddy, #mooseB, #dayPill, #nbNew) { opacity:0; pointer-events:none; }
+    body:has(#nbP:not(.hidden)) :is(#wallet, #who, #nbBtn, #buddy, #mooseB, #dragonB, #dayPill, #nbNew) { opacity:0; pointer-events:none; }
   }
   /* a laptop with a short window: the notebook's tabs stay on screen */
   @media (hover:hover) and (pointer:fine) and (min-width:900px) { .nbPage { height:min(calc(62*var(--vh)), 540px, calc(100*var(--vh) - 232px)); } }   /* polish sweep: was 170px; in a short window the tabs and X stay clear of the name pill */
@@ -582,7 +583,7 @@
   .lostPic { display:inline-block; width:2.1em; height:2.1em; padding:.18em; margin:0 .25em -.7em 0; background:#f2e6c8; border-radius:.35em; box-shadow:0 1px 0 rgba(60,30,10,.35); }
   .lostPic svg { width:100%; height:100%; display:block; }
 </style>
-  <script type="module" crossorigin src="./assets/index-Bx4ad9So.js"></script>
+  <script type="module" crossorigin src="./assets/index-JjGgZgje.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-BXYXs1w3.css">
 </head>
 <body>
